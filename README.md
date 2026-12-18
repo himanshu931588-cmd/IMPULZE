@@ -3,6 +3,8 @@
 > **Connect. Create. Collaborate. Grow.**  
 > A student-driven tech community built to bring together curious minds, passionate learners, and future innovators through hackathons, hands-on workshops, open-source labs, and industry mentorship.
 
+🌐 **Live Site (GitHub Pages):** [https://implulze.xyz/](https://implulze.xyz/)
+
 ---
 
 ## 🌟 Key Features & Experience
@@ -66,6 +68,7 @@ IMPULZE/
 ├── three-scene.js          # Three.js r128 atmospheric 3D sunbeam dust motes engine
 ├── server.js               # Zero-dependency local Node.js HTTP server (with HTTP 206 video range support)
 ├── package.json            # Project manifest
+├── CNAME                   # Custom domain for GitHub Pages (implulze.xyz)
 └── public/
     ├── impulze-logo.jpg    # Official IMPULZE brand logo
     ├── studio-bg.mp4       # Ambient studio background video
@@ -79,6 +82,7 @@ IMPULZE/
 ---
 
 ## 🌐 Official Links & Contact
+- **Live Website (GitHub Pages):** [https://implulze.xyz/](https://implulze.xyz/)
 - **Email:** [devimpulze@gmail.com](mailto:devimpulze@gmail.com)
 - **WhatsApp Community:** [https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9](https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9)
 - **Instagram:** [https://www.instagram.com/devimpulze/](https://www.instagram.com/devimpulze/)
