@@ -1,74 +1,85 @@
-# ⚡ IMPULZE — Techfest-Inspired 3D Web Portal
+# ⚡ IMPULZE — Student-Driven Tech Community Web Portal
 
 > **Connect. Create. Collaborate. Grow.**  
-> A student-driven tech community built to bring together curious minds, passionate learners, and future innovators.
+> A student-driven tech community built to bring together curious minds, passionate learners, and future innovators through hackathons, hands-on workshops, open-source labs, and industry mentorship.
 
 ---
 
-## 🌟 Visual & Interactive Features
+## 🌟 Key Features & Experience
 
-Inspired by the immersive digital interfaces and WebGL movement of **[Techfest, IIT Bombay](https://techfest.org/)**:
+1. **Interactive Hero Logo Stage (`index.html`, `main.js`, `three-scene.js`)**:
+   - Interactive **IMPULZE** wordmark with a draggable/keyboard-accessible capsule slider `E`, 3D cylindrical word drum, mosaic canvas & star-iris reveal, and vertical verb ticker.
+   - **Sunlit Studio Video Backdrop (`public/studio-bg.mp4`)** paired with **3D WebGL Sunbeam Dust Motes (`three-scene.js`)** synchronized with cursor parallax, scroll depth, and logo slider scrubbing.
+   - Crisp top navigation bar with full **IMPULZE** wordmark, sound-effects toggle (`Web Audio API`), and single-line **Join Us** CTA.
 
-1. **Techfest 3D Quantum Core Engine (`three-scene.js`)**:
-   - Central **Quantum Crystal Core** with pulsing emissive shaders and nested icosahedron cages.
-   - Segmented **Gyroscopic Tech Rings** rotating on independent axes.
-   - **Hyperspace Warpfield** of 2,200+ particles with dynamic depth stretching.
-   - Undulating **Cyber Grid Plane** simulating a neon perspective terrain.
-   - Floating octahedral data crystals orbiting around the perimeter.
-   - **Real-time Cursor Parallax**: Smooth camera tilt and pan responding to mouse & touch movements.
-   - **Cinematic Scroll Choreography**: The 3D camera sweeps across angles, diving through rings and zooming as you explore the page.
-   - **Interactive 3D Controls**: Drag to rotate in 3D, explode geometry, toggle wireframes, and trigger hyperspace speed.
+2. **Founding Builders & Launch Content**:
+   - **Day-1 Wave & Founding Member Perks**: Highlights early access to Core & Campus Lead roles, voting rights on the inaugural workshop, direct access to the 6-member core team, and Day-1 squad/repo onboarding.
+   - **What You Can Build Here**: Four Day-1 starter project & open-source tracks (*Campus Study & RAG Copilot*, *IMPULZE CLI & Event Toolkit*, *HackSprint Squad Finder*, and *Peer Demo & Code Review Hub*).
+   - **2027 Launch Roadmap**: Chronological milestone cards (*Jan 2027: Community Kickoff AMA*, *Feb 2027: First Hands-On Workshop*, *Mar 2027: IMPULZE HackSprint 2027*) with category filters and WhatsApp **Notify Me** buttons.
+   - **Interactive First-Event Poll & Topic Request Box**: Visitors can vote on the first event (*GenAI Workshop*, *Mini Hackathon*, *Open Source Intro*, *Career AMA*) or submit custom topic suggestions with live percentage bars and `localStorage` persistence.
 
-2. **Cyber Sound Synthesizer (`Web Audio API`)**:
-   - Zero-latency procedural futuristic sounds (hover blips, laser confirmation, warp whoosh, terminal typing).
-   - Audio Wave visualizer and Mute/Unmute toggle.
+3. **"IMPULZE OS" Interactive Terminal (`main.js`)**:
+   - Embedded command-line console supporting `help`, `about`, `mission`, `events`, `ca`, `warp`, `whatsapp`, `insta`, `linkedin`, and `clear`, plus clickable command chips.
 
-3. **"IMPULZE OS" Interactive Cyber Terminal**:
-   - Embedded command-line console where visitors can execute commands (`about`, `mission`, `whatsapp`, `insta`, `events`, `warp`, `matrix`, `help`, `clear`) or tap quick chips.
+4. **Core Squad & Partner / Contact Hub (`team.html`, `contact.html`)**:
+   - **Core Squad**: Profiles with photos, roles, and LinkedIn/GitHub links for the 6 student leads.
+   - **Partner & Contact (`#contact` and `/contact`)**: Inquiry category tabs (*Sponsorship & Partnerships*, *Campus Chapter / Collaboration*, *Speaker / Mentor*, *General Query*), one-click email copy (`devimpulze@gmail.com`), 24–48 hour reply SLA, core points of contact (*Shreyash Satsangi* & *Himanshu Mishra*), **Request Sponsorship Deck** pre-fill, and a lightweight 5-field inquiry form.
 
-4. **Official Community Links & Modal**:
-   - **WhatsApp Community**: Direct invitation link & interactive QR code scanner.
-   - **Instagram Handle**: Direct link to `@devimpulze`.
-   - The **4 Foundational Pillars**: Connect, Create, Collaborate, Grow.
-   - **Programs & Tracks**: Hackathons, Hands-on Workshops, Open Source Labs, and Tech AMAs.
-
-5. **Brand Identity**:
-   - Built around the official **IMPULZE** brand logo, featuring neon coral red (`#FF5353`), cyber cream (`#ECE5D8`), deep obsidian (`#06070A`), and cyber cyan (`#00F0FF`).
+5. **Design System (`styles.css`)**:
+   - Built in an Obsidian (`#07060A`), Warm Cream (`#F3ECE0`), and Electric Coral (`#FF5353`) palette using `Space Grotesk`, `Orbitron`, `Cormorant Garamond`, and `JetBrains Mono`.
 
 ---
 
 ## 🚀 Quick Start (Running Locally)
 
-### Option 1: Built-in Node Server
+### Option 1: Built-in Node Server (Recommended)
 ```bash
 node server.js
 ```
-Then open your browser and navigate to:
-```
-http://localhost:3000
-```
+Then open your browser and visit:
+- **Home:** `http://localhost:3000`
+- **About:** `http://localhost:3000/about`
+- **Programs & Starter Tracks:** `http://localhost:3000/programs`
+- **2027 Roadmap & Poll:** `http://localhost:3000/events`
+- **Core Squad:** `http://localhost:3000/team`
+- **Community & Perks:** `http://localhost:3000/community`
+- **Partner & Contact:** `http://localhost:3000/contact`
 
 ### Option 2: Direct Browser Open
-You can also directly open `index.html` in Chrome, Edge, Firefox, or Safari!
+You can also open `index.html` directly in Chrome, Edge, Firefox, or Safari.
 
 ---
 
 ## 📂 Project Structure
 
-```
+```text
 IMPULZE/
-├── index.html              # Main webpage with Techfest HUD & 3D canvas
-├── styles.css              # Cyberpunk / Sci-Fi styling, neon glows, responsive layout
-├── three-scene.js          # WebGL 3D Engine (Quantum Core, Rings, Warpfield, Grid)
-├── main.js                 # Web Audio synthesizer, terminal, modal, cursor & interactions
-├── server.js               # Zero-dependency local Node.js HTTP server
+├── index.html              # Main landing page (hero stage, perks, tracks, roadmap, poll, team, contact)
+├── about.html              # Mission, Campus Ambassador callout, and IMPULZE OS terminal
+├── programs.html           # Core program tracks and Day-1 starter project ideas
+├── events.html             # 2027 Launch Roadmap and interactive first-event poll
+├── team.html               # 6-member Core Squad profiles and Campus Lead callout
+├── community.html          # Official channels, Founding Builders signals, perks, and FAQs
+├── contact.html            # Dedicated Partner & Contact route (/contact)
+├── styles.css              # Design tokens, glassmorphism cards, responsive layout & typography
+├── main.js                 # Audio synthesizer, logo slider, terminal, poll, modals & contact form
+├── three-scene.js          # Three.js r128 atmospheric 3D sunbeam dust motes engine
+├── server.js               # Zero-dependency local Node.js HTTP server (with HTTP 206 video range support)
 ├── package.json            # Project manifest
 └── public/
-    └── impulze-logo.jpg    # Official IMPULZE brand logo
+    ├── impulze-logo.jpg    # Official IMPULZE brand logo
+    ├── studio-bg.mp4       # Ambient studio background video
+    ├── team-deepak.jpg     # Team profile photo
+    ├── team-himanshu.jpg   # Team profile photo
+    ├── team-samayra.jpg    # Team profile photo
+    ├── team-shreyash.jpg   # Team profile photo
+    └── team-virakshab.jpg  # Team profile photo
 ```
 
 ---
 
-## 🌐 Community Links
-- **Instagram**: [https://www.instagram.com/devimpulze/](https://www.instagram.com/devimpulze/)
-- **WhatsApp Community**: [https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9](https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9)
+## 🌐 Official Links & Contact
+- **Email:** [devimpulze@gmail.com](mailto:devimpulze@gmail.com)
+- **WhatsApp Community:** [https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9](https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9)
+- **Instagram:** [https://www.instagram.com/devimpulze/](https://www.instagram.com/devimpulze/)
+- **LinkedIn:** [https://www.linkedin.com/company/144152111/](https://www.linkedin.com/company/144152111/)
