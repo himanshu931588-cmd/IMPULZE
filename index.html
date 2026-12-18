@@ -3,361 +3,1098 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IMPULZE | Asia's Student-Driven Tech Community | Connect. Create. Collaborate. Grow.</title>
-  <meta name="description" content="IMPULZE is a student-driven tech community built to bring together curious minds, passionate learners, and future innovators.">
+  <title>IMPULZE — Student-Driven Tech Community | Connect. Create. Collaborate. Grow.</title>
+  <meta name="description" content="IMPULZE is a student-driven tech community built to bring together curious minds, passionate learners, and future innovators through hackathons, workshops, open-source labs, and industry connections.">
+  <meta name="theme-color" content="#06070A">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="IMPULZE — Connect. Create. Collaborate. Grow.">
+  <meta property="og:description" content="A student-driven tech community for curious minds, builders, and future innovators.">
+  <meta property="og:image" content="public/impulze-logo.jpg">
+  <meta property="og:type" content="website">
 
   <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="public/impulze-logo.jpg">
 
-  <!-- Google Fonts: Space Grotesk & Orbitron -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-
-  <!-- Dynamic Video Background Canvas -->
-  <div class="video-bg-container" id="video-bg-container">
-    <video id="main-bg-video" class="main-bg-video" autoplay loop muted playsinline preload="auto">
-      <source src="public/background.mp4" type="video/mp4">
+<body data-page="home">
+  <!-- Sunlit Studio Background Video Layer -->
+  <div class="video-backdrop-layer" id="video-backdrop-layer" aria-hidden="true">
+    <video id="bg-video" class="bg-video" autoplay loop muted playsinline preload="auto">
+      <source src="public/studio-bg.mp4" type="video/mp4">
     </video>
-    <div class="video-ambient-overlay"></div>
+    <div class="video-scrim" id="video-scrim"></div>
   </div>
 
-  <!-- 3D Three.js WebGL Cinematic Universe (Floating Embers & Parallax) -->
-  <div id="webgl-canvas-container"></div>
-  <div class="cinematic-vignette"></div>
+  <!-- Persistent 3D WebGL Sunbeam Dust Motes -->
+  <div id="webgl-canvas-container" aria-hidden="true"></div>
+  <div class="ambient-radial-glow" aria-hidden="true"></div>
 
-  <!-- 1. Top Navigation Bar (Segmented Grid Menu matching user specification) -->
-  <header class="techfest-topbar">
-    <!-- Left: Brand Logo Glyph -->
-    <div class="topbar-left">
-      <a href="#" class="brand-anchor" id="brand-logo-btn">
-        <span class="brand-glyph">
-          I<span class="glyph-arrow">▶</span>
-          <span class="brand-glyph-sub">IMPULZE</span>
+  <!-- Top Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup" id="header-interactive-logo" aria-label="IMPULZE Interactive Home Logo">
+        <svg class="brand-mark-svg" viewBox="0 0 46 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 4H27L24 9H9L12 4Z" fill="#ECE5D8"/>
+          <path d="M8 12H23L14 31L5 34L12 19H5L8 12Z" fill="#ECE5D8"/>
+          <path class="brand-dart" d="M29 8L41 17L22 29L29 8Z" fill="#FF5353"/>
+        </svg>
+        <span class="header-wordmark">
+          <span class="header-wordmark-text">IMPULZE</span>
         </span>
       </a>
-    </div>
 
-    <!-- Center: Segmented Grid Navbar Menu (Home | Team | About | Events | Gallery) -->
-    <div class="topbar-center">
-      <nav class="segmented-grid-navbar">
-        <a href="#home" class="segmented-nav-item active" id="top-nav-home">Home</a>
-        <a href="#team" class="segmented-nav-item" id="top-nav-team">Team</a>
-        <a href="#about" class="segmented-nav-item" id="top-nav-about">About</a>
-        <a href="#events" class="segmented-nav-item" id="top-nav-events">Events</a>
-        <a href="#gallery" class="segmented-nav-item" id="top-nav-gallery">Gallery</a>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active" data-section="home">Home</a>
+        <a href="about.html" class="nav-link" data-section="about">About</a>
+        <a href="programs.html" class="nav-link" data-section="programs">Programs</a>
+        <a href="events.html" class="nav-link" data-section="events">Events</a>
+        <a href="team.html" class="nav-link" data-section="team">Team</a>
+        <a href="community.html" class="nav-link" data-section="community">Community</a>
       </nav>
-    </div>
 
-    <!-- Right: Action Button -->
-    <div class="topbar-right">
-      <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="topbar-signin-btn">
-        <span>→ JOIN US</span>
-      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" id="audio-toggle-btn" aria-label="Toggle UI Sound Effects" title="Toggle UI Sound Effects">
+          <svg class="audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span class="audio-label">SFX</span>
+        </button>
+
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">
+          <span>Join Us</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- 2. Floating Left Vertical Navigation Dock -->
-  <aside class="floating-left-dock">
-    <a href="#" class="nav-dock-btn" id="nav-home">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-      </svg>
-      <span class="nav-dock-label">Home</span>
-    </a>
-
-    <a href="#events" class="nav-dock-btn" id="nav-events">
-      <svg viewBox="0 0 24 24" fill="none">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-        <line x1="16" y1="2" x2="16" y2="6"></line>
-        <line x1="8" y1="2" x2="8" y2="6"></line>
-        <line x1="3" y1="10" x2="21" y2="10"></line>
-      </svg>
-      <span class="nav-dock-label">Events</span>
-    </a>
-
-    <a href="#contact" class="nav-dock-btn" id="nav-contact">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-      </svg>
-      <span class="nav-dock-label">Contact Us</span>
-    </a>
-
-    <a href="#about" class="nav-dock-btn" id="nav-about">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-        <circle cx="9" cy="7" r="4"></circle>
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-      </svg>
-      <span class="nav-dock-label">About Us</span>
-    </a>
-  </aside>
-
-  <!-- 3. Floating Right Vertical Socials Dock (ONLY INSTAGRAM AND WHATSAPP) -->
-  <aside class="floating-right-dock">
-    <!-- Instagram -->
-    <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="social-dock-link insta" title="Instagram @devimpulze">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-      </svg>
-    </a>
-
-    <!-- WhatsApp Community Direct Link -->
-    <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="social-dock-link whatsapp" title="Join WhatsApp Community">
-      <svg viewBox="0 0 24 24">
-        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-      </svg>
-    </a>
-  </aside>
-
-  <!-- 4. Bottom Elements: SCROLL cue & "Have a question?" button -->
-  <div class="bottom-scroll-cue" id="bottom-scroll-cue">
-    <span>SCROLL</span>
-    <div class="scroll-mouse-anim"></div>
-  </div>
-
-  <div class="floating-question-widget">
-    <span class="question-text-hint">Have a question?</span>
-    <div class="question-action-circle" id="btn-question-widget" title="Ask IMPULZE Community">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-      </svg>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link active" data-section="home">Home</a>
+      <a href="about.html" class="mobile-nav-link" data-section="about">About</a>
+      <a href="programs.html" class="mobile-nav-link" data-section="programs">Programs</a>
+      <a href="events.html" class="mobile-nav-link" data-section="events">Events</a>
+      <a href="team.html" class="mobile-nav-link" data-section="team">Team</a>
+      <a href="community.html" class="mobile-nav-link" data-section="community">Community</a>
+    </nav>
+    <div class="mobile-drawer-cta">
+      <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary full-width">Join WhatsApp Community</a>
+      <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="btn-ghost full-width">Follow @devimpulze</a>
     </div>
   </div>
 
-  <!-- 5. The 3 Majestic Sci-Fi Armor Cards (Dropping Down on Scroll) -->
-  <main class="cards-viewport-container state-hidden" id="cards-viewport">
-
-    <!-- Card 1 (Left): Campus Lead / Ambassadors -->
-    <article class="scifi-armor-card">
-      <div class="card-header-wrap">
-        <h2 class="gold-card-title">CA Program</h2>
-        <p class="gold-card-desc">
-          Become a College Ambassador for <strong>IMPULZE</strong>. Represent us at your college. Get exclusive perks, mentorship, and certificates.
-        </p>
-      </div>
-
-      <div class="card-action-wrap">
-        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="gold-pill-btn">
-          Join now
-        </a>
-      </div>
-    </article>
-
-    <!-- Card 2 (Center): About IMPULZE (Exact User Text) -->
-    <article class="scifi-armor-card">
-      <div class="card-header-wrap">
-        <h2 class="gold-card-title">About IMPULZE</h2>
-        <p class="gold-card-desc" style="font-size: 0.88rem; line-height: 1.5;">
-          Welcome to the Official Community of <strong>IMPULZE</strong>!<br>
-          IMPULZE is a student-driven tech community built to bring together curious minds, passionate learners, and future innovators.<br>
-          We aim to create opportunities through tech events, hackathons, workshops, collaborative projects, and industry connections.
-        </p>
-
-        <!-- Subcards: Workshops & Competitions -->
-        <div class="subcards-row">
-          <div class="subcard-item" id="subcard-workshops">
-            <img src="public/techfest-assets/thumb_workshops.jpg" alt="Workshops" class="subcard-thumb-img">
-            <span class="subcard-label">Workshops</span>
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section" id="home">
+      <div class="container hero-showcase">
+        <div class="hero-intro-top">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span>STUDENT-DRIVEN TECH COMMUNITY</span>
           </div>
-          <div class="subcard-item" id="subcard-competitions">
-            <img src="public/techfest-assets/thumb_competitions.jpg" alt="Competitions" class="subcard-thumb-img">
-            <span class="subcard-label">Competitions</span>
+        </div>
+
+        <!-- Monumental Borderless Interactive IMPULZE Logo Stage -->
+        <div class="stage-canvas-box" id="stage-canvas-box">
+          <canvas id="logo-mosaic-canvas" class="logo-mosaic-canvas" aria-hidden="true"></canvas>
+          <div class="stage-feather-mask" aria-hidden="true"></div>
+
+          <!-- Minimal Top-Right Quiet Controls -->
+          <div class="stage-quiet-bar">
+            <span class="stage-readout" id="logo-scrub-readout">CONNECT &bull; 14%</span>
+            <button type="button" class="stage-pill-toggle active" id="btn-auto-glide" title="Toggle auto-glide animation">
+              <span class="ctrl-indicator"></span>
+              Auto
+            </button>
+          </div>
+
+          <!-- 3D Cylindrical Word Drum behind the wordmark -->
+          <div class="word-drum-viewport" aria-hidden="true">
+            <div class="word-drum-track" id="logo-word-drum"></div>
+          </div>
+
+          <!-- Foreground Naked IMPULZE Wordmark + Capsule Slider -->
+          <div class="hero-logo-interface" id="hero-interactive-logo">
+            <div class="impulze-wordmark-slider">
+              <svg class="hero-wordmark-dart" viewBox="0 0 46 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 4H27L24 9H9L12 4Z" fill="#ECE5D8"/>
+                <path d="M8 12H23L14 31L5 34L12 19H5L8 12Z" fill="#ECE5D8"/>
+                <path d="M29 8L41 17L22 29L29 8Z" fill="#FF5353"/>
+              </svg>
+              <span class="wordmark-solid">IMPULZ</span>
+              <div
+                class="wordmark-capsule-track"
+                id="logo-slider-track"
+                role="slider"
+                tabindex="0"
+                aria-label="Interactive IMPULZE Logo Slider"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="14"
+              >
+                <span class="wordmark-rail rail-top"></span>
+                <span class="wordmark-rail rail-bottom"></span>
+                <div class="wordmark-slider-thumb" id="logo-slider-thumb">
+                  <svg class="thumb-sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1.5L14.7 9.3L22.5 12L14.7 14.7L12 22.5L9.3 14.7L1.5 12L9.3 9.3L12 1.5Z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Vertical-Rotated Verb Ticker -->
+          <div class="verb-ticker-bar" id="logo-verb-ticker" aria-hidden="true"></div>
+        </div>
+
+        <!-- Clean Centered Editorial Tagline & Actions -->
+        <div class="hero-copy-center">
+          <h1 class="hero-title-inline">
+            Connect. <span class="accent-coral">Create.</span> Collaborate. <span class="accent-cream">Grow.</span>
+          </h1>
+          <p class="hero-subtitle-center">
+            <strong>IMPULZE</strong> brings together curious minds, passionate learners, and future innovators through hackathons, hands-on workshops, open-source labs, and industry mentorship.
+          </p>
+
+          <div class="hero-cta-row centered">
+            <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <span>Join WhatsApp Community</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="programs.html" class="btn-ghost">
+              <span>Explore Programs</span>
+            </a>
+          </div>
+
+          <div class="hero-stats-inline">
+            <span><strong>Founding Cohort</strong> Open</span>
+            <span class="dot-sep">&bull;</span>
+            <span><strong>6</strong> Core Leads</span>
+            <span class="dot-sep">&bull;</span>
+            <span><strong>Free</strong> to Join</span>
+            <span class="dot-sep">&bull;</span>
+            <span><strong>First Event</strong> Soon</span>
           </div>
         </div>
       </div>
-    </article>
+    </section>
 
-    <!-- Card 3 (Right): More Events & Highlights -->
-    <article class="scifi-armor-card">
-      <div class="card-header-wrap">
-        <h2 class="gold-card-title">More Events</h2>
-        <p class="gold-card-desc">
-          Discover more events and highlights.<br><br>
-          Collaborative projects, hack sprints, and industry AMAs.<br><br>
-          Stay tuned for updates.<br>
-          <strong>Connect. Create. Collaborate. Grow.</strong>
-        </p>
+    <!-- FOUNDING BUILDERS / DAY-1 WAVE CALLOUT -->
+    <section class="founding-strip-section" id="founding-builders" aria-label="Join the Day-1 Wave">
+      <div class="container">
+        <div class="founding-strip reveal">
+          <div class="founding-strip-meta">
+            <span class="founding-strip-eyebrow">FOUNDING BUILDERS &bull; EARLY ACCESS</span>
+            <h2>Join the Day-1 wave before our 2027 launch.</h2>
+            <p class="founding-strip-desc">Get first access to Campus Lead roles, help vote on our inaugural workshop, and match into Day-1 starter squads.</p>
+          </div>
+
+          <div class="founding-strip-actions">
+            <a href="#event-poll" class="btn-ghost-sm">Vote on First Event</a>
+            <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">Claim Early Access &rarr;</a>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="card-action-wrap">
-        <button class="gold-pill-btn" id="btn-explore-tracks">
-          Explore Tracks
-        </button>
+    <!-- 2. FOUR PILLARS STRIP -->
+    <section class="pillars-section" id="pillars">
+      <div class="container">
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-num">01</span>
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </div>
+            <h3>Connect</h3>
+            <p>Meet peers, builders, and mentors across campuses who share your curiosity for engineering and design.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-num">02</span>
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Create</h3>
+            <p>Ship real prototypes, AI agents, full-stack products, and open-source tools during rapid build sprints.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-num">03</span>
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Collaborate</h3>
+            <p>Form multidisciplinary squads across code, UI/UX, and product strategy to tackle high-impact challenges.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-num">04</span>
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+            </div>
+            <h3>Grow</h3>
+            <p>Accelerate your career with live industry AMAs, portfolio reviews, Campus Lead roles, and referrals.</p>
+          </article>
+        </div>
       </div>
-    </article>
+    </section>
 
+    <!-- FOUNDING MEMBER PERKS -->
+    <section class="section-pad" id="founding-perks">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow">WHY JOIN EARLY</div>
+          <h2 class="section-title">Founding Member Perks</h2>
+          <p class="section-lead">Early builders don&rsquo;t just watch from the sidelines &mdash; you help decide what IMPULZE builds first.</p>
+        </div>
+
+        <div class="perks-grid">
+          <article class="perk-card reveal">
+            <span class="perk-num">PERK 01</span>
+            <h3>First Access to Core &amp; Campus Lead Roles</h3>
+            <p>Step up early to represent IMPULZE on your campus or co-lead a technical track before applications open widely.</p>
+          </article>
+
+          <article class="perk-card reveal">
+            <span class="perk-num">PERK 02</span>
+            <h3>Voting Rights on Our First Workshop</h3>
+            <p>Cast your vote in the topic poll below and directly shape what our February 2027 inaugural hands-on lab covers.</p>
+          </article>
+
+          <article class="perk-card reveal">
+            <span class="perk-num">PERK 03</span>
+            <h3>Direct Access to the 6-Member Core Team</h3>
+            <p>Get 1-on-1 feedback, pitch event ideas, and collaborate directly with our Community, Technical, Design, and Events leads.</p>
+          </article>
+
+          <article class="perk-card reveal">
+            <span class="perk-num">PERK 04</span>
+            <h3>Day-1 Squad &amp; Repo Onboarding</h3>
+            <p>Lock in your founding builder badge, pair up with teammates early, and claim first-wave issues in Open Source Labs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT + INTERACTIVE IMPULZE OS TERMINAL -->
+    <section class="about-section section-pad" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <div class="section-eyebrow">ABOUT IMPULZE</div>
+          <h2 class="section-title">Built by students, engineered for future builders.</h2>
+          <p class="section-lead">
+            Welcome to the official home of <strong>IMPULZE</strong>. We exist to bridge the gap between classroom theory and real-world engineering culture.
+          </p>
+          <p class="body-muted">
+            Whether you are writing your first line of Python, scaling microservices, training RAG pipelines, or leading a campus developer chapter, IMPULZE gives you the squad, workshops, and stage to launch what matters.
+          </p>
+
+          <div class="ca-callout">
+            <div class="ca-callout-badge">CAMPUS AMBASSADOR PROGRAM</div>
+            <h3>Represent IMPULZE at your college</h3>
+            <p>Lead local meetups, unlock mentorship with senior engineers, earn official certificates, and get priority access to flagship HackSprints.</p>
+            <div class="ca-callout-actions">
+              <button type="button" class="btn-primary-sm" id="open-ca-modal-btn">Apply as Campus Lead</button>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Join CA Channel &rarr;</a>
+              <a href="#contact" class="text-link">Partner / Contact &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive IMPULZE OS Terminal -->
+        <div class="terminal-wrapper reveal">
+          <div class="terminal-window" role="region" aria-label="IMPULZE OS Interactive Terminal">
+            <div class="terminal-titlebar">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot amber"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">impulze-os — bash — v2.6</span>
+              <span class="terminal-status">ONLINE</span>
+            </div>
+
+            <div class="terminal-output" id="terminal-output" aria-live="polite">
+              <div class="term-line muted">IMPULZE OS [Build 2026.12] — Student Innovation Kernel</div>
+              <div class="term-line">Type <span class="cmd-highlight">help</span> or click a command chip below to inspect the community.</div>
+            </div>
+
+            <div class="terminal-chips" aria-label="Quick terminal commands">
+              <button type="button" class="term-chip" data-cmd="about">about</button>
+              <button type="button" class="term-chip" data-cmd="mission">mission</button>
+              <button type="button" class="term-chip" data-cmd="events">events</button>
+              <button type="button" class="term-chip" data-cmd="ca">ca</button>
+              <button type="button" class="term-chip" data-cmd="warp">warp</button>
+              <button type="button" class="term-chip" data-cmd="whatsapp">whatsapp</button>
+              <button type="button" class="term-chip" data-cmd="insta">insta</button>
+              <button type="button" class="term-chip" data-cmd="linkedin">linkedin</button>
+              <button type="button" class="term-chip" data-cmd="clear">clear</button>
+            </div>
+
+            <form class="terminal-input-row" id="terminal-form">
+              <label for="terminal-input" class="sr-only">Terminal command</label>
+              <span class="term-prompt">dev@impulze:~$</span>
+              <input type="text" id="terminal-input" class="term-input" placeholder="type 'help', 'events', 'warp'..." autocomplete="off" spellcheck="false">
+              <button type="submit" class="term-run-btn">RUN</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROGRAMS & TRACKS -->
+    <section class="programs-section section-pad" id="programs">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow">PROGRAMS &amp; TRACKS</div>
+          <h2 class="section-title">Four ways you level up inside IMPULZE</h2>
+          <p class="section-lead">Hands-on formats engineered to move you from passive tutorials to shipping under real-world constraints.</p>
+        </div>
+
+        <div class="programs-grid">
+          <!-- Track 1 -->
+          <article class="program-card reveal">
+            <div class="program-visual">
+              <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="280" height="120" rx="10" fill="#0B0D13"/>
+                <path d="M0 90 Q 70 30, 140 75 T 280 45" stroke="#FF5353" stroke-width="2.2" fill="none"/>
+                <path d="M0 100 Q 90 55, 160 85 T 280 65" stroke="#ECE5D8" stroke-opacity="0.35" stroke-width="1.5" fill="none"/>
+                <circle cx="140" cy="75" r="5" fill="#FF5353"/>
+                <circle cx="210" cy="59" r="4" fill="#ECE5D8"/>
+                <text x="16" y="26" fill="#949BB0" font-family="JetBrains Mono, monospace" font-size="10">SPRINT &bull; 36H BUILD</text>
+                <text x="16" y="42" fill="#ECE5D8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">HACKATHONS</text>
+              </svg>
+            </div>
+            <div class="program-body">
+              <span class="track-tag coral">FLAGSHIP</span>
+              <h3>Hackathons &amp; HackSprints</h3>
+              <p>36-hour intense product sprints across AI, FinTech, HealthTech, and Smart EdTech with live mentor reviews and cash prizes.</p>
+              <button type="button" class="program-more-btn" data-program="hackathons">
+                Inspect Track Details &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Track 2 -->
+          <article class="program-card reveal">
+            <div class="program-visual">
+              <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="280" height="120" rx="10" fill="#0B0D13"/>
+                <rect x="18" y="54" width="66" height="44" rx="6" stroke="#ECE5D8" stroke-opacity="0.35"/>
+                <rect x="106" y="54" width="66" height="44" rx="6" stroke="#FF5353"/>
+                <rect x="194" y="54" width="66" height="44" rx="6" stroke="#ECE5D8" stroke-opacity="0.35"/>
+                <line x1="84" y1="76" x2="106" y2="76" stroke="#FF5353" stroke-width="1.8"/>
+                <line x1="172" y1="76" x2="194" y2="76" stroke="#FF5353" stroke-width="1.8"/>
+                <text x="16" y="26" fill="#949BB0" font-family="JetBrains Mono, monospace" font-size="10">LAB &bull; CODE-ALONG</text>
+                <text x="16" y="42" fill="#ECE5D8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">WORKSHOPS</text>
+              </svg>
+            </div>
+            <div class="program-body">
+              <span class="track-tag cream">HANDS-ON</span>
+              <h3>Technical Workshops</h3>
+              <p>Zero-fluff code-along sessions on GenAI &amp; RAG agents, Docker &amp; distributed systems, and modern web architecture.</p>
+              <button type="button" class="program-more-btn" data-program="workshops">
+                Inspect Syllabus &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Track 3 -->
+          <article class="program-card reveal">
+            <div class="program-visual">
+              <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="280" height="120" rx="10" fill="#0B0D13"/>
+                <circle cx="70" cy="78" r="14" stroke="#ECE5D8" stroke-opacity="0.45" stroke-width="1.8"/>
+                <circle cx="140" cy="78" r="14" stroke="#FF5353" stroke-width="2"/>
+                <circle cx="210" cy="78" r="14" stroke="#ECE5D8" stroke-opacity="0.45" stroke-width="1.8"/>
+                <line x1="84" y1="78" x2="126" y2="78" stroke="#FF5353" stroke-width="1.6"/>
+                <line x1="154" y1="78" x2="196" y2="78" stroke="#ECE5D8" stroke-opacity="0.4" stroke-width="1.6"/>
+                <text x="16" y="26" fill="#949BB0" font-family="JetBrains Mono, monospace" font-size="10">GIT &bull; COLLABORATION</text>
+                <text x="16" y="42" fill="#ECE5D8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">OPEN SOURCE LABS</text>
+              </svg>
+            </div>
+            <div class="program-body">
+              <span class="track-tag cyan">COHORT</span>
+              <h3>Open Source Labs</h3>
+              <p>Maintain real community repositories, practice clean PR workflows, code reviews, and ship tools used by students everywhere.</p>
+              <button type="button" class="program-more-btn" data-program="opensource">
+                Inspect Active Repos &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Track 4 -->
+          <article class="program-card reveal">
+            <div class="program-visual">
+              <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="280" height="120" rx="10" fill="#0B0D13"/>
+                <rect x="20" y="64" width="8" height="34" rx="2" fill="#ECE5D8" fill-opacity="0.35"/>
+                <rect x="38" y="54" width="8" height="44" rx="2" fill="#FF5353"/>
+                <rect x="56" y="72" width="8" height="26" rx="2" fill="#ECE5D8" fill-opacity="0.45"/>
+                <rect x="74" y="48" width="8" height="50" rx="2" fill="#FF5353"/>
+                <rect x="92" y="62" width="8" height="36" rx="2" fill="#ECE5D8" fill-opacity="0.35"/>
+                <line x1="120" y1="68" x2="255" y2="68" stroke="#ECE5D8" stroke-opacity="0.25" stroke-width="2"/>
+                <line x1="120" y1="82" x2="220" y2="82" stroke="#ECE5D8" stroke-opacity="0.15" stroke-width="2"/>
+                <text x="16" y="26" fill="#949BB0" font-family="JetBrains Mono, monospace" font-size="10">LIVE &bull; MENTORSHIP</text>
+                <text x="16" y="42" fill="#ECE5D8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">INDUSTRY AMAs</text>
+              </svg>
+            </div>
+            <div class="program-body">
+              <span class="track-tag coral">INSIGHTS</span>
+              <h3>Tech AMAs &amp; Fireside Chats</h3>
+              <p>Candid Q&amp;A sessions with startup founders, staff engineers, and product leaders on breaking into tech and building smart.</p>
+              <button type="button" class="program-more-btn" data-program="amas">
+                Inspect Speaker Format &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT YOU CAN BUILD HERE (DAY-1 STARTER TRACKS) -->
+    <section class="section-pad" id="starter-projects">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow">WHAT YOU CAN BUILD HERE</div>
+          <h2 class="section-title">Day-1 Starter Project &amp; Open-Source Tracks</h2>
+          <p class="section-lead">Jump straight into active build ideas on Day 1 &mdash; pick a starter track, find a squad, and ship your first community PR.</p>
+        </div>
+
+        <div class="starter-grid">
+          <article class="starter-card reveal">
+            <div class="starter-card-top">
+              <span class="track-tag coral">AI AGENTS</span>
+              <span class="starter-difficulty">DAY-1 STARTER</span>
+            </div>
+            <h3>Campus Study &amp; RAG Copilot</h3>
+            <p>Build a citation-backed Q&amp;A assistant over course syllabi, lecture PDFs, and past exam papers with fast semantic search.</p>
+            <div class="starter-footer">
+              <div class="starter-tags">
+                <span>Python</span>
+                <span>RAG</span>
+                <span>FastAPI</span>
+              </div>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Join AI Squad &rarr;</a>
+            </div>
+          </article>
+
+          <article class="starter-card reveal">
+            <div class="starter-card-top">
+              <span class="track-tag cyan">OPEN SOURCE</span>
+              <span class="starter-difficulty">GOOD FIRST ISSUE</span>
+            </div>
+            <h3>IMPULZE CLI &amp; Event Toolkit</h3>
+            <p>Help build our community&rsquo;s own open-source tooling: workshop check-in QR utilities, team randomizers, and weekly digest bots.</p>
+            <div class="starter-footer">
+              <div class="starter-tags">
+                <span>Node.js</span>
+                <span>TypeScript</span>
+                <span>GitHub</span>
+              </div>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Claim First PR &rarr;</a>
+            </div>
+          </article>
+
+          <article class="starter-card reveal">
+            <div class="starter-card-top">
+              <span class="track-tag cream">FULL-STACK</span>
+              <span class="starter-difficulty">SQUAD BUILD</span>
+            </div>
+            <h3>HackSprint Squad Finder</h3>
+            <p>Ship a skill-tagged teammate-matching web app so solo frontend, backend, ML, and UI/UX builders can form balanced squads fast.</p>
+            <div class="starter-footer">
+              <div class="starter-tags">
+                <span>React</span>
+                <span>REST API</span>
+                <span>UI/UX</span>
+              </div>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Build Together &rarr;</a>
+            </div>
+          </article>
+
+          <article class="starter-card reveal">
+            <div class="starter-card-top">
+              <span class="track-tag coral">DEVELOPER TOOLS</span>
+              <span class="starter-difficulty">PORTFOLIO TRACK</span>
+            </div>
+            <h3>Peer Demo &amp; Code Review Hub</h3>
+            <p>Create a lightweight showcase board where student builders post weekend prototypes and receive structured peer architecture reviews.</p>
+            <div class="starter-footer">
+              <div class="starter-tags">
+                <span>HTML/CSS</span>
+                <span>JavaScript</span>
+                <span>CI/CD</span>
+              </div>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Start Track &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 2027 LAUNCH ROADMAP & FIRST EVENT POLL -->
+    <section class="events-section section-pad" id="events">
+      <div class="container">
+        <div class="events-header reveal">
+          <div>
+            <div class="section-eyebrow">2027 LAUNCH ROADMAP</div>
+            <h2 class="section-title">Coming Soon: 2027 Launch Roadmap</h2>
+            <p class="events-lead">Our founding season kicks off in early 2027. Tap &ldquo;Notify Me&rdquo; on any milestone to get first-wave registration alerts on WhatsApp.</p>
+          </div>
+
+          <div class="event-filters" role="tablist" aria-label="Filter roadmap events by category">
+            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="community">Community</button>
+            <button type="button" class="filter-pill" data-filter="workshop">Workshops</button>
+            <button type="button" class="filter-pill" data-filter="hackathon">Hackathons</button>
+          </div>
+        </div>
+
+        <div class="roadmap-grid" id="events-grid">
+          <article class="event-card reveal" data-category="community">
+            <div class="event-top-row">
+              <span class="roadmap-month">JAN 2027</span>
+              <span class="event-format">Coming Soon &bull; Live AMA</span>
+            </div>
+            <h3>Community Kickoff AMA</h3>
+            <p>Meet the 6-member core squad, explore Day-1 Open Source starter tracks, and apply for Campus Lead roles at your college.</p>
+            <div class="event-tags">
+              <span>Core Team Q&amp;A</span>
+              <span>Campus Leads</span>
+              <span>Free Entry</span>
+            </div>
+            <div class="event-footer">
+              <span class="event-meta">Milestone 01 &bull; Jan</span>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">Notify Me</a>
+            </div>
+          </article>
+
+          <article class="event-card reveal" data-category="workshop">
+            <div class="event-top-row">
+              <span class="roadmap-month upcoming">FEB 2027</span>
+              <span class="event-format">Coming Soon &bull; Code-Along</span>
+            </div>
+            <h3>First Hands-On Workshop</h3>
+            <p>Our inaugural build-along session &mdash; the exact technical topic is being decided right now by founding members in the poll below.</p>
+            <div class="event-tags">
+              <span>Live Coding</span>
+              <span>Starter Repo</span>
+              <span>Community Voted</span>
+            </div>
+            <div class="event-footer">
+              <span class="event-meta">Milestone 02 &bull; Feb</span>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">Notify Me</a>
+            </div>
+          </article>
+
+          <article class="event-card featured-event reveal" data-category="hackathon">
+            <div class="event-top-row">
+              <span class="roadmap-month">MAR 2027</span>
+              <span class="event-format">Flagship &bull; 36hr Hybrid</span>
+            </div>
+            <h3>IMPULZE HackSprint 2027</h3>
+            <p>Our flagship student hackathon. Form squads of 2&ndash;4, ship working prototypes across AI, FinTech, HealthTech, and EdTech, and pitch live.</p>
+            <div class="event-tags">
+              <span>Squads 2&ndash;4</span>
+              <span>Live Mentorship</span>
+              <span>Demo Day</span>
+            </div>
+            <div class="event-footer">
+              <span class="event-meta">Milestone 03 &bull; Mar</span>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">Notify Me</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="roadmap-sponsor-note reveal">
+          <span>Want to sponsor HackSprint 2027 or co-host a workshop?</span>
+          <a href="#contact" class="text-link">Partner with us &rarr;</a>
+        </div>
+
+        <!-- Quick Poll / Topic Request Box -->
+        <div class="poll-panel reveal" id="event-poll">
+          <div class="poll-header">
+            <div>
+              <div class="section-eyebrow">FOUNDING COHORT VOTE</div>
+              <h3>What should our first event be?</h3>
+              <p>Pick a format below or request your own topic &mdash; your vote directly shapes our inaugural 2027 calendar.</p>
+            </div>
+            <span class="poll-total-badge" id="poll-total-badge">0 votes recorded</span>
+          </div>
+
+          <div class="poll-options" id="poll-options" role="radiogroup" aria-label="Vote on IMPULZE's first event">
+            <button type="button" class="poll-option-btn" data-poll-option="genai">
+              <span class="poll-bar-fill"></span>
+              <span class="poll-option-inner">
+                <span>
+                  <span class="poll-option-title">GenAI Workshop</span>
+                  <span class="poll-option-desc">Build a RAG assistant &amp; tool-calling AI agent live</span>
+                </span>
+                <span class="poll-option-meta">
+                  <span class="poll-voted-tag">VOTED</span>
+                  <span class="poll-pct">0%</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="poll-option-btn" data-poll-option="minihack">
+              <span class="poll-bar-fill"></span>
+              <span class="poll-option-inner">
+                <span>
+                  <span class="poll-option-title">Mini Hackathon</span>
+                  <span class="poll-option-desc">12-hour rapid squad sprint &amp; live prototype demos</span>
+                </span>
+                <span class="poll-option-meta">
+                  <span class="poll-voted-tag">VOTED</span>
+                  <span class="poll-pct">0%</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="poll-option-btn" data-poll-option="opensource">
+              <span class="poll-bar-fill"></span>
+              <span class="poll-option-inner">
+                <span>
+                  <span class="poll-option-title">Open Source Intro</span>
+                  <span class="poll-option-desc">Ship your first real GitHub PR, issues &amp; code review</span>
+                </span>
+                <span class="poll-option-meta">
+                  <span class="poll-voted-tag">VOTED</span>
+                  <span class="poll-pct">0%</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="poll-option-btn" data-poll-option="ama">
+              <span class="poll-bar-fill"></span>
+              <span class="poll-option-inner">
+                <span>
+                  <span class="poll-option-title">Career AMA</span>
+                  <span class="poll-option-desc">Candid Q&amp;A on internships, portfolios &amp; breaking into tech</span>
+                </span>
+                <span class="poll-option-meta">
+                  <span class="poll-voted-tag">VOTED</span>
+                  <span class="poll-pct">0%</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <form class="poll-custom-form" id="poll-custom-form">
+            <label for="poll-custom-input" class="sr-only">Suggest a custom workshop or event topic</label>
+            <input type="text" id="poll-custom-input" class="poll-custom-input" maxlength="80" placeholder="Want something else? Suggest a workshop or event topic...">
+            <button type="submit" class="btn-primary-sm">Request Topic</button>
+          </form>
+
+          <div class="poll-custom-chips" id="poll-custom-chips" aria-live="polite"></div>
+
+          <div class="poll-footer-note">
+            <span id="poll-status-text">Select an option to cast your founding vote.</span>
+            <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Discuss topics in WhatsApp &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TEAM & CAMPUS AMBASSADORS -->
+    <section class="team-section section-pad" id="team">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow">LEADERSHIP &amp; NETWORK</div>
+          <h2 class="section-title">Core Squad &amp; Campus Chapter Leads</h2>
+          <p class="section-lead">Curious student organizers coordinating events, technical labs, and campus outreach across colleges.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-himanshu.jpg" alt="Himanshu Mishra" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Himanshu Mishra LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/himanshu931588-cmd" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Himanshu Mishra GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Himanshu Mishra</h3>
+            <span class="team-role">Community Lead</span>
+            <p>Guides chapter culture, member onboarding, and campus collaboration across IMPULZE.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-deepak.jpg" alt="Deepak Kumar" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/deepak---kumar/" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Deepak Kumar LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/Deepak-kumar-36" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Deepak Kumar GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Deepak Kumar</h3>
+            <span class="team-role">Technical Lead</span>
+            <p>Architects hackathon problem statements, technical workshops, and open-source engineering labs.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-samayra.jpg" alt="Samayra" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/samayra-goel-8b0996381?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Samayra LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/samayragoel28-hash" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Samayra GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Samayra</h3>
+            <span class="team-role">Marketing &amp; Social Media Lead</span>
+            <p>Drives community storytelling, digital campaigns, and outreach across @devimpulze.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <div class="team-monogram coral">SK</div>
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/shubham-kumar-singh-b80944360/" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Shubham Kumar Singh LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Shubham Kumar Singh</h3>
+            <span class="team-role">Design &amp; Creative Lead</span>
+            <p>Crafts IMPULZE&rsquo;s visual identity, event branding, and interactive web aesthetics.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-shreyash.jpg" alt="Shreyash Satsangi" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/shreyash-satsangi-2925ab37a/" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Shreyash Satsangi LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/Shre-sat" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Shreyash Satsangi GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Shreyash Satsangi</h3>
+            <span class="team-role">Partnerships &amp; Sponsorships Lead</span>
+            <p>Builds industry collaborations, sponsor alliances, and speaker connections for flagship sprints.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-virakshab.jpg" alt="Virakshab Dubey" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/dubey-virakshab-83827b3b0?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Virakshab Dubey LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/dubeyvirakshab-coder" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Virakshab Dubey GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Virakshab Dubey</h3>
+            <span class="team-role">Events &amp; Logistics Lead</span>
+            <p>Orchestrates end-to-end execution, venue operations, and seamless experience for hackathons and meetups.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COMMUNITY HUB & FAQ -->
+    <section class="community-section section-pad" id="community">
+      <div class="container">
+        <div class="community-banner reveal">
+          <div class="community-banner-content">
+            <div class="section-eyebrow">OFFICIAL CHANNELS</div>
+            <h2>Ready to build with IMPULZE?</h2>
+            <p>Join our active student developer network on WhatsApp for event alerts, squad matching, and project drops — and follow <strong>@devimpulze</strong> on Instagram for highlights and recaps.</p>
+
+            <div class="community-cta-group">
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                </svg>
+                <span>Join WhatsApp Community</span>
+              </a>
+
+              <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="btn-instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Follow @devimpulze</span>
+              </a>
+
+              <a href="https://www.linkedin.com/company/144152111/" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span>IMPULZE LinkedIn</span>
+              </a>
+
+              <button type="button" class="btn-ghost" id="copy-invite-btn">
+                <span>Copy Invite Link</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="community-faq">
+            <h3 class="faq-heading">Quick Answers</h3>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>Who can join IMPULZE?</summary>
+                <p>Any student, self-taught developer, designer, or curious learner! Beginners and seasoned builders alike are welcome.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Is there any membership fee?</summary>
+                <p>No — joining the IMPULZE community, attending workshops, and collaborating in Open Source Labs is completely free.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How do I become a Campus Ambassador?</summary>
+                <p>Join our WhatsApp community or click "Apply as Campus Lead" to express interest and connect with our Outreach team.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PARTNER & CONTACT -->
+    <section class="section-pad" id="contact">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow">PARTNER &amp; CONTACT</div>
+          <h2 class="section-title">Sponsor, collaborate, or reach our core leads</h2>
+          <p class="section-lead">For brand sponsorships, campus chapters, speaker sessions, or student queries &mdash; connect directly with the people running IMPULZE.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-panel reveal">
+            <div class="section-eyebrow">DIRECT CHANNELS &amp; LEADS</div>
+            <h3>Direct, fast &amp; transparent</h3>
+            <p class="body-muted" style="margin-top: 6px; margin-bottom: 0;">Whether you represent a developer brand, college tech club, or engineering team, you reach our core organizers directly.</p>
+
+            <div class="contact-email-box">
+              <div class="contact-email-row">
+                <a href="mailto:devimpulze@gmail.com" class="contact-email-link">devimpulze@gmail.com</a>
+                <button type="button" class="btn-ghost-sm" id="copy-email-btn">Copy Email</button>
+              </div>
+              <p class="contact-sla">We typically reply within 24&ndash;48 hours.</p>
+            </div>
+
+            <div class="contact-poc-heading">Point of Contact &bull; Core Squad</div>
+            <div class="contact-poc-list">
+              <div class="contact-poc-card">
+                <div>
+                  <span class="contact-poc-name">Shreyash Satsangi</span>
+                  <span class="contact-poc-role">Partnerships &amp; Sponsorships Lead</span>
+                </div>
+                <a href="https://www.linkedin.com/in/shreyash-satsangi-2925ab37a/" target="_blank" rel="noopener noreferrer" class="btn-ghost-sm">LinkedIn &rarr;</a>
+              </div>
+
+              <div class="contact-poc-card">
+                <div>
+                  <span class="contact-poc-name">Himanshu Mishra</span>
+                  <span class="contact-poc-role">Community Lead</span>
+                </div>
+                <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener noreferrer" class="btn-ghost-sm">LinkedIn &rarr;</a>
+              </div>
+            </div>
+
+            <div class="deck-callout">
+              <div class="deck-card">
+                <div>
+                  <strong>2027 Season Deck (PDF)</strong>
+                  <span>Coming Soon &bull; Request early sponsorship tiers for HackSprint 2027.</span>
+                </div>
+                <button type="button" class="btn-primary-sm" id="request-deck-btn">Request Sponsorship Deck</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-panel reveal">
+            <div class="section-eyebrow">ORGANIZED INQUIRY</div>
+            <h3 style="font-size: 1.38rem; color: var(--cream-primary);">Start a conversation</h3>
+
+            <div class="inquiry-tabs" role="tablist" aria-label="Select inquiry category">
+              <button type="button" class="inquiry-tab active" data-inquiry-tab="Sponsorship &amp; Partnerships">Sponsorship &amp; Partnerships</button>
+              <button type="button" class="inquiry-tab" data-inquiry-tab="Campus Chapter / Collaboration">Campus Chapter / Collaboration</button>
+              <button type="button" class="inquiry-tab" data-inquiry-tab="Speaker / Mentor">Speaker / Mentor</button>
+              <button type="button" class="inquiry-tab" data-inquiry-tab="General Query">General Query</button>
+            </div>
+
+            <form class="contact-form" id="partner-contact-form">
+              <div class="contact-field-grid">
+                <div class="contact-field">
+                  <label for="contact-name">Name</label>
+                  <input type="text" id="contact-name" class="contact-input" placeholder="Your full name" required>
+                </div>
+
+                <div class="contact-field">
+                  <label for="contact-reply">Email / LinkedIn</label>
+                  <input type="text" id="contact-reply" class="contact-input" placeholder="you@company.com or linkedin.com/in/..." required>
+                </div>
+              </div>
+
+              <div class="contact-field-grid">
+                <div class="contact-field">
+                  <label for="contact-org">Organisation / College</label>
+                  <input type="text" id="contact-org" class="contact-input" placeholder="Company, club, or university">
+                </div>
+
+                <div class="contact-field">
+                  <label for="contact-type">Inquiry Type</label>
+                  <select id="contact-type" class="contact-select">
+                    <option value="Sponsorship & Partnerships">Sponsorship &amp; Partnerships</option>
+                    <option value="Campus Chapter / Collaboration">Campus Chapter / Collaboration</option>
+                    <option value="Speaker / Mentor">Speaker / Mentor</option>
+                    <option value="General Query">General Query</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-message">Short Message</label>
+                <textarea id="contact-message" class="contact-textarea" placeholder="Tell us about your sponsorship goals, brand partnership, or HackSprint 2027 interest..." required></textarea>
+              </div>
+
+              <div class="contact-submit-row">
+                <span class="contact-sla" style="margin-top: 0;">Opens a pre-filled draft to devimpulze@gmail.com</span>
+                <button type="submit" class="btn-primary-sm">Send Inquiry &rarr;</button>
+              </div>
+            </form>
+
+            <div class="contact-form-result" id="contact-form-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 6. Interactive Modals -->
-
-  <!-- Modal 1: Team Modal (Matching new navbar) -->
-  <div class="modal-overlay" id="modal-team">
-    <div class="modal-content-card">
-      <button class="modal-close-icon">✕</button>
-      <h3 style="font-family: var(--font-tech); color: var(--gold-primary); font-size: 1.6rem; margin-bottom: 8px;">
-        IMPULZE CORE TEAM
-      </h3>
-      <p style="color: var(--text-dim); margin-bottom: 20px; font-size: 0.92rem; line-height: 1.5;">
-        Meet the curious minds and passionate student innovators leading the IMPULZE mission across campuses:
-      </p>
-
-      <div class="team-grid">
-        <div class="team-member-card">
-          <div class="team-avatar">⚡</div>
-          <div class="team-name">Community Lead</div>
-          <div class="team-role">Head of Community</div>
-        </div>
-        <div class="team-member-card">
-          <div class="team-avatar">🚀</div>
-          <div class="team-name">Technical Lead</div>
-          <div class="team-role">Hackathons & Projects</div>
-        </div>
-        <div class="team-member-card">
-          <div class="team-avatar">🛠️</div>
-          <div class="team-name">Workshops Lead</div>
-          <div class="team-role">Curriculum & Devs</div>
-        </div>
-        <div class="team-member-card">
-          <div class="team-avatar">🌐</div>
-          <div class="team-name">Outreach Lead</div>
-          <div class="team-role">Campus Network</div>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="public/impulze-logo.jpg" alt="IMPULZE Logo" class="footer-logo">
+        <div>
+          <div class="footer-title">IMPULZE</div>
+          <div class="footer-tagline">Connect. Create. Collaborate. Grow.</div>
         </div>
       </div>
 
-      <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="gold-pill-btn" style="width: 100%;">
-        Join the Core Team on WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <!-- Modal 2: Gallery Modal (Matching new navbar) -->
-  <div class="modal-overlay" id="modal-gallery">
-    <div class="modal-content-card">
-      <button class="modal-close-icon">✕</button>
-      <h3 style="font-family: var(--font-tech); color: var(--gold-primary); font-size: 1.6rem; margin-bottom: 8px;">
-        COMMUNITY GALLERY
-      </h3>
-      <p style="color: var(--text-dim); margin-bottom: 18px; font-size: 0.92rem; line-height: 1.5;">
-        Moments, project sprints, hackathons, and offline community workshops from IMPULZE:
-      </p>
-
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <img src="public/techfest-assets/thumb_workshops.jpg" alt="Hands-on Workshop">
-          <div class="gallery-caption">Hands-on AI Code Labs</div>
-        </div>
-        <div class="gallery-item">
-          <img src="public/techfest-assets/thumb_competitions.jpg" alt="Hackathon Sprint">
-          <div class="gallery-caption">36hr HackSprint Finals</div>
-        </div>
-        <div class="gallery-item">
-          <img src="public/techfest-assets/hero_fog.jpg" alt="Campus Meetups">
-          <div class="gallery-caption">Campus Ambassador Summit</div>
-        </div>
-        <div class="gallery-item">
-          <img src="public/techfest-assets/deep_arena.jpg" alt="Tech AMA">
-          <div class="gallery-caption">Industry AMA & Talks</div>
-        </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="events.html">Events</a>
+        <a href="team.html">Team</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Partner / Contact</a>
+        <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/144152111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
+    </div>
+  </footer>
 
-      <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="gold-pill-btn" style="width: 100%;">
-        View More Photos on Instagram @devimpulze
-      </a>
+  <!-- Floating Ask Question / Quick Help Button -->
+  <button type="button" class="floating-help-btn" id="floating-help-btn" aria-label="Ask IMPULZE a question">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Ask IMPULZE</span>
+  </button>
+
+  <!-- Unified Detail Modal -->
+  <div class="modal-overlay" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow" id="modal-eyebrow">IMPULZE &bull; TRACK</div>
+      <h3 class="modal-title" id="modal-title">Title</h3>
+      <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
-  <!-- Modal 3: Workshops -->
-  <div class="modal-overlay" id="modal-workshops">
-    <div class="modal-content-card">
-      <button class="modal-close-icon">✕</button>
-      <h3 style="font-family: var(--font-tech); color: var(--gold-primary); font-size: 1.6rem; margin-bottom: 12px;">
-        WORKSHOPS & MASTERCLASSES
-      </h3>
-      <p style="color: var(--text-dim); margin-bottom: 20px; line-height: 1.6;">
-        Deep dive into hands-on technical sessions mentored by industry professionals and senior student innovators:
-      </p>
-      <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
-        <li style="padding: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; border-left: 3px solid var(--gold-primary);">
-          <strong style="color: #ffffff;">🤖 Generative AI & LLMs in Production</strong><br>
-          <span style="font-size: 0.85rem; color: #a0a6b8;">Building RAG agents and deploying neural models.</span>
-        </li>
-        <li style="padding: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; border-left: 3px solid var(--coral-accent);">
-          <strong style="color: #ffffff;">⚡ Full-Stack Scalability & System Design</strong><br>
-          <span style="font-size: 0.85rem; color: #a0a6b8;">Microservices, Docker containers, and high-concurrency databases.</span>
-        </li>
-        <li style="padding: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; border-left: 3px solid #00f0ff;">
-          <strong style="color: #ffffff;">🌐 Web3 & Decentralized Protocols</strong><br>
-          <span style="font-size: 0.85rem; color: #a0a6b8;">Smart contracts, EVM architecture, and cryptographic state machines.</span>
-        </li>
-      </ul>
-      <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="gold-pill-btn" style="width: 100%;">
-        Register via WhatsApp Community
-      </a>
-    </div>
-  </div>
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
 
-  <!-- Modal 4: Competitions & Hackathons -->
-  <div class="modal-overlay" id="modal-competitions">
-    <div class="modal-content-card">
-      <button class="modal-close-icon">✕</button>
-      <h3 style="font-family: var(--font-tech); color: var(--gold-primary); font-size: 1.6rem; margin-bottom: 12px;">
-        HACKATHONS & COMPETITIONS
-      </h3>
-      <p style="color: var(--text-dim); margin-bottom: 20px; line-height: 1.6;">
-        Form your dream team, push code for 36 hours straight, and pitch live to judges and angel investors:
-      </p>
-      <div style="background: rgba(255, 255, 255, 0.04); border-radius: 10px; padding: 18px; margin-bottom: 24px; border: 1px solid rgba(255, 220, 82, 0.3);">
-        <h4 style="color: var(--gold-primary); font-size: 1.1rem; margin-bottom: 8px;">IMPULZE HackSprint 2026</h4>
-        <p style="font-size: 0.9rem; color: #ffffff; line-height: 1.5; margin-bottom: 12px;">
-          Flagship national student hackathon. Build fearless open-source solutions across AI, HealthTech, FinTech, and Smart EdTech.
-        </p>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <span style="background: rgba(255, 220, 82, 0.15); color: var(--gold-primary); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">Cash Prizes</span>
-          <span style="background: rgba(255, 83, 83, 0.15); color: var(--coral-accent); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">Mentorship</span>
-          <span style="background: rgba(0, 240, 255, 0.15); color: #00f0ff; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">Internship Fast-Tracks</span>
-        </div>
-      </div>
-      <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="gold-pill-btn" style="width: 100%;">
-        Join Squad on WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <!-- Modal 5: Contact & Community Inquiry -->
-  <div class="modal-overlay" id="modal-contact">
-    <div class="modal-content-card" style="text-align: center;">
-      <button class="modal-close-icon">✕</button>
-      <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(255, 83, 83, 0.15); border: 2px solid var(--coral-accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 1.8rem;">
-        ⚡
-      </div>
-      <h3 style="font-family: var(--font-tech); color: #ffffff; font-size: 1.6rem; margin-bottom: 10px;">
-        CONNECT WITH IMPULZE
-      </h3>
-      <p style="color: var(--text-dim); margin-bottom: 24px; font-size: 0.95rem; line-height: 1.6;">
-        Have a question or want to collaborate with our student community? Reach out to us directly through our official channels:
-      </p>
-
-      <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
-        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="gold-pill-btn" style="background: #25d366; color: #ffffff; border: none; box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);">
-          💬 WhatsApp Community Channel
-        </a>
-        <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="gold-pill-btn" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #ffffff; border: none;">
-          📸 Instagram @devimpulze
-        </a>
-      </div>
-      <span style="font-size: 0.8rem; color: #7f869a;">Connect. Create. Collaborate. Grow. ✨</span>
-    </div>
-  </div>
-
-  <!-- Three.js (r128) library -->
+  <!-- Three.js (r128) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     if (typeof THREE === 'undefined') {
@@ -366,11 +1103,7 @@
       document.head.appendChild(s);
     }
   </script>
-
-  <!-- 3D Scene Controller -->
   <script src="three-scene.js"></script>
-
-  <!-- Core App Controller -->
   <script src="main.js"></script>
 </body>
 </html>

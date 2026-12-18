@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community — IMPULZE | WhatsApp, Instagram &amp; FAQs</title>
+  <meta name="description" content="Join the official IMPULZE WhatsApp Community, follow @devimpulze on Instagram, and read quick answers.">
+  <meta name="theme-color" content="#07060A">
+  <link rel="icon" type="image/jpeg" href="public/impulze-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="community">
+  <div class="video-backdrop-layer" id="video-backdrop-layer" aria-hidden="true">
+    <video id="bg-video" class="bg-video" autoplay loop muted playsinline preload="auto">
+      <source src="public/studio-bg.mp4" type="video/mp4">
+    </video>
+    <div class="video-scrim" id="video-scrim"></div>
+  </div>
+  <div id="webgl-canvas-container" aria-hidden="true"></div>
+  <div class="ambient-radial-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup" id="header-interactive-logo" aria-label="IMPULZE Interactive Home Logo">
+        <svg class="brand-mark-svg" viewBox="0 0 46 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 4H27L24 9H9L12 4Z" fill="#ECE5D8"/>
+          <path d="M8 12H23L14 31L5 34L12 19H5L8 12Z" fill="#ECE5D8"/>
+          <path class="brand-dart" d="M29 8L41 17L22 29L29 8Z" fill="#FF5353"/>
+        </svg>
+        <span class="header-wordmark">
+          <span class="header-wordmark-text">IMPULZE</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" data-section="home">Home</a>
+        <a href="about.html" class="nav-link" data-section="about">About</a>
+        <a href="programs.html" class="nav-link" data-section="programs">Programs</a>
+        <a href="events.html" class="nav-link" data-section="events">Events</a>
+        <a href="team.html" class="nav-link" data-section="team">Team</a>
+        <a href="community.html" class="nav-link active" data-section="community">Community</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" id="audio-toggle-btn" aria-label="Toggle UI Sound Effects" title="Toggle UI Sound Effects">
+          <svg class="audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span class="audio-label">SFX</span>
+        </button>
+
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">
+          <span>Join Us</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link" data-section="home">Home</a>
+      <a href="about.html" class="mobile-nav-link" data-section="about">About</a>
+      <a href="programs.html" class="mobile-nav-link" data-section="programs">Programs</a>
+      <a href="events.html" class="mobile-nav-link" data-section="events">Events</a>
+      <a href="team.html" class="mobile-nav-link" data-section="team">Team</a>
+      <a href="community.html" class="mobile-nav-link active" data-section="community">Community</a>
+    </nav>
+    <div class="mobile-drawer-cta">
+      <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary full-width">Join WhatsApp Community</a>
+      <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="btn-ghost full-width">Follow @devimpulze</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Community</span>
+        </div>
+        <div class="section-eyebrow">OFFICIAL CHANNELS</div>
+        <h1 class="subpage-title">Ready to build with IMPULZE?</h1>
+        <p class="subpage-lead">
+          Connect directly with peers, hackathon squads, mentors, and campus leads on WhatsApp and Instagram.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="channel-cards-grid">
+          <article class="channel-card reveal">
+            <span class="track-tag coral">LIVE HUB</span>
+            <h3>WhatsApp Community</h3>
+            <p>Instant event notifications, hackathon team matching, tech discussions, and workshop starter links.</p>
+            <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-whatsapp full-width">Join WhatsApp Channel</a>
+          </article>
+
+          <article class="channel-card reveal">
+            <span class="track-tag cream">HIGHLIGHTS</span>
+            <h3>Instagram @devimpulze</h3>
+            <p>Reels, workshop recaps, speaker announcements, and visual highlights from our campus chapters.</p>
+            <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="btn-instagram full-width">Follow @devimpulze</a>
+          </article>
+
+          <article class="channel-card reveal">
+            <span class="track-tag cyan">NETWORK</span>
+            <h3>IMPULZE on LinkedIn</h3>
+            <p>Official company updates, speaker spotlights, hackathon milestones, and industry partnership announcements.</p>
+            <a href="https://www.linkedin.com/company/144152111/" target="_blank" rel="noopener noreferrer" class="btn-linkedin full-width">Follow IMPULZE on LinkedIn</a>
+          </article>
+
+          <article class="channel-card reveal">
+            <span class="track-tag cyan">SHARE</span>
+            <h3>Invite Your Squad</h3>
+            <p>Copy the official IMPULZE WhatsApp invite link to bring classmates, teammates, and builders onboard.</p>
+            <button type="button" class="btn-ghost full-width" id="copy-invite-btn">Copy Invite Link</button>
+          </article>
+        </div>
+
+        <div class="founding-strip reveal" style="margin-top: 28px;">
+          <div class="founding-strip-meta">
+            <span class="founding-strip-eyebrow">FOUNDING BUILDERS &bull; EARLY ACCESS</span>
+            <h2>Join the Day-1 wave before our 2027 launch.</h2>
+          </div>
+
+          <div class="founding-signals">
+            <span class="signal-pill"><span class="signal-dot green"></span>Founding Cohort Open</span>
+            <span class="signal-pill"><span class="signal-dot coral"></span>6 Core Leads</span>
+            <span class="signal-pill"><span class="signal-dot amber"></span>Free to Join</span>
+            <span class="signal-pill"><span class="signal-dot"></span>First Event Soon</span>
+          </div>
+        </div>
+
+        <div class="perks-grid" style="margin-top: 24px;">
+          <article class="perk-card reveal">
+            <span class="perk-num">PERK 01</span>
+            <h3>First Access to Core &amp; Campus Lead Roles</h3>
+            <p>Step up early to represent IMPULZE on your campus or co-lead a technical track before applications open widely.</p>
+          </article>
+
+          <article class="perk-card reveal">
+            <span class="perk-num">PERK 02</span>
+            <h3>Voting Rights on Our First Workshop</h3>
+            <p>Cast your vote on <a href="events.html#event-poll" class="text-link">Events</a> to decide what our February 2027 inaugural lab covers.</p>
+          </article>
+
+          <article class="perk-card reveal">
+            <span class="perk-num">PERK 03</span>
+            <h3>Direct Access to the 6-Member Core Team</h3>
+            <p>Get 1-on-1 feedback, pitch event ideas, and collaborate directly with our Community, Technical, Design, and Events leads.</p>
+          </article>
+
+          <article class="perk-card reveal">
+            <span class="perk-num">PERK 04</span>
+            <h3>Day-1 Squad &amp; Repo Onboarding</h3>
+            <p>Lock in your founding builder badge, pair up with teammates early, and claim first-wave issues in Open Source Labs.</p>
+          </article>
+        </div>
+
+        <div class="community-banner reveal" style="margin-top: 28px;">
+          <div class="community-banner-content">
+            <div class="section-eyebrow">COMMUNITY VALUES</div>
+            <h2>Respectful, curious, and builder-first.</h2>
+            <p>We keep IMPULZE welcoming for first-time coders and experienced engineers alike: share generously, give constructive code feedback, and always ship together.</p>
+            <div class="community-cta-group">
+              <button type="button" class="btn-primary-sm" id="open-ca-modal-btn">Apply as Campus Lead</button>
+              <a href="team.html" class="btn-ghost-sm">Meet the Core Team &rarr;</a>
+            </div>
+          </div>
+
+          <div class="community-faq">
+            <h3 class="faq-heading">Frequently Asked Questions</h3>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>Who can join IMPULZE?</summary>
+                <p>Any student, self-taught developer, designer, or curious learner! Beginners and seasoned builders alike are welcome.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Is there any membership fee?</summary>
+                <p>No — joining the IMPULZE community, attending workshops, and collaborating in Open Source Labs is completely free.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How do I become a Campus Ambassador?</summary>
+                <p>Join our WhatsApp community or click &ldquo;Apply as Campus Lead&rdquo; to express interest and connect with our Outreach team.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Can I pitch a workshop or sponsor a HackSprint?</summary>
+                <p>Yes! Reach out via WhatsApp or DM @devimpulze on Instagram to connect with our Partnerships &amp; Technical leads.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="public/impulze-logo.jpg" alt="IMPULZE Logo" class="footer-logo">
+        <div>
+          <div class="footer-title">IMPULZE</div>
+          <div class="footer-tagline">Connect. Create. Collaborate. Grow.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="events.html">Events</a>
+        <a href="team.html">Team</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Partner / Contact</a>
+        <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/144152111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="floating-help-btn" id="floating-help-btn" aria-label="Ask IMPULZE a question">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Ask IMPULZE</span>
+  </button>
+
+  <div class="modal-overlay" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow" id="modal-eyebrow">IMPULZE &bull; TRACK</div>
+      <h3 class="modal-title" id="modal-title">Title</h3>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="three-scene.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

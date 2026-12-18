@@ -27,6 +27,11 @@ const server = http.createServer((req, res) => {
   
   if (safePath === '/' || safePath === '\\') {
     safePath = '/index.html';
+  } else if (!path.extname(safePath)) {
+    const htmlCandidate = path.join(__dirname, `${safePath}.html`);
+    if (fs.existsSync(htmlCandidate)) {
+      safePath = `${safePath}.html`;
+    }
   }
 
   const filePath = path.join(__dirname, safePath);

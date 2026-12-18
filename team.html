@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team — IMPULZE | Core Squad &amp; Chapter Leads</title>
+  <meta name="description" content="Meet the student leaders behind IMPULZE: Himanshu, Deepak, Samayra, Shubham, Shreyash, and Virakshab Dubey.">
+  <meta name="theme-color" content="#07060A">
+  <link rel="icon" type="image/jpeg" href="public/impulze-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="team">
+  <div class="video-backdrop-layer" id="video-backdrop-layer" aria-hidden="true">
+    <video id="bg-video" class="bg-video" autoplay loop muted playsinline preload="auto">
+      <source src="public/studio-bg.mp4" type="video/mp4">
+    </video>
+    <div class="video-scrim" id="video-scrim"></div>
+  </div>
+  <div id="webgl-canvas-container" aria-hidden="true"></div>
+  <div class="ambient-radial-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup" id="header-interactive-logo" aria-label="IMPULZE Interactive Home Logo">
+        <svg class="brand-mark-svg" viewBox="0 0 46 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 4H27L24 9H9L12 4Z" fill="#ECE5D8"/>
+          <path d="M8 12H23L14 31L5 34L12 19H5L8 12Z" fill="#ECE5D8"/>
+          <path class="brand-dart" d="M29 8L41 17L22 29L29 8Z" fill="#FF5353"/>
+        </svg>
+        <span class="header-wordmark">
+          <span class="header-wordmark-text">IMPULZE</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" data-section="home">Home</a>
+        <a href="about.html" class="nav-link" data-section="about">About</a>
+        <a href="programs.html" class="nav-link" data-section="programs">Programs</a>
+        <a href="events.html" class="nav-link" data-section="events">Events</a>
+        <a href="team.html" class="nav-link active" data-section="team">Team</a>
+        <a href="community.html" class="nav-link" data-section="community">Community</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" id="audio-toggle-btn" aria-label="Toggle UI Sound Effects" title="Toggle UI Sound Effects">
+          <svg class="audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span class="audio-label">SFX</span>
+        </button>
+
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">
+          <span>Join Us</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link" data-section="home">Home</a>
+      <a href="about.html" class="mobile-nav-link" data-section="about">About</a>
+      <a href="programs.html" class="mobile-nav-link" data-section="programs">Programs</a>
+      <a href="events.html" class="mobile-nav-link" data-section="events">Events</a>
+      <a href="team.html" class="mobile-nav-link active" data-section="team">Team</a>
+      <a href="community.html" class="mobile-nav-link" data-section="community">Community</a>
+    </nav>
+    <div class="mobile-drawer-cta">
+      <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary full-width">Join WhatsApp Community</a>
+      <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="btn-ghost full-width">Follow @devimpulze</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Team</span>
+        </div>
+        <div class="section-eyebrow">LEADERSHIP &amp; NETWORK</div>
+        <h1 class="subpage-title">Core Squad &amp; Campus Chapter Leads</h1>
+        <p class="subpage-lead">
+          Curious student organizers coordinating events, technical labs, brand craft, and campus outreach across colleges.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-himanshu.jpg" alt="Himanshu Mishra" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/himanshu-mishra-2006jan/" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Himanshu Mishra LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/himanshu931588-cmd" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Himanshu Mishra GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Himanshu Mishra</h3>
+            <span class="team-role">Community Lead</span>
+            <p>Guides chapter culture, member onboarding, and campus collaboration across IMPULZE.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-deepak.jpg" alt="Deepak Kumar" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/deepak---kumar/" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Deepak Kumar LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/Deepak-kumar-36" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Deepak Kumar GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Deepak Kumar</h3>
+            <span class="team-role">Technical Lead</span>
+            <p>Architects hackathon problem statements, technical workshops, and open-source engineering labs.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-samayra.jpg" alt="Samayra" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/samayra-goel-8b0996381?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Samayra LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/samayragoel28-hash" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Samayra GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Samayra</h3>
+            <span class="team-role">Marketing &amp; Social Media Lead</span>
+            <p>Drives community storytelling, digital campaigns, and outreach across @devimpulze.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <div class="team-monogram coral">SK</div>
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/shubham-kumar-singh-b80944360/" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Shubham Kumar Singh LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Shubham Kumar Singh</h3>
+            <span class="team-role">Design &amp; Creative Lead</span>
+            <p>Crafts IMPULZE&rsquo;s visual identity, event branding, and interactive web aesthetics.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-shreyash.jpg" alt="Shreyash Satsangi" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/shreyash-satsangi-2925ab37a/" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Shreyash Satsangi LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/Shre-sat" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Shreyash Satsangi GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Shreyash Satsangi</h3>
+            <span class="team-role">Partnerships &amp; Sponsorships Lead</span>
+            <p>Builds industry collaborations, sponsor alliances, and speaker connections for flagship sprints.</p>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-card-top">
+              <img src="public/team-virakshab.jpg" alt="Virakshab Dubey" class="team-avatar-photo">
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/dubey-virakshab-83827b3b0?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Virakshab Dubey LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/dubeyvirakshab-coder" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="Virakshab Dubey GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3>Virakshab Dubey</h3>
+            <span class="team-role">Events &amp; Logistics Lead</span>
+            <p>Orchestrates end-to-end execution, venue operations, and seamless experience for hackathons and meetups.</p>
+          </article>
+        </div>
+
+        <div class="ca-callout reveal" style="margin-top: 36px;">
+          <div class="ca-callout-badge">GROW WITH THE SQUAD</div>
+          <h3>Want to lead an IMPULZE chapter at your campus?</h3>
+          <p>We&rsquo;re onboarding Campus Ambassadors and track mentors for the upcoming cohort.</p>
+          <div class="ca-callout-actions">
+            <button type="button" class="btn-primary-sm" id="open-ca-modal-btn">Apply as Campus Lead</button>
+            <a href="community.html" class="text-link">Connect with the Team &rarr;</a>
+            <a href="contact.html" class="text-link">Partner / Contact &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="public/impulze-logo.jpg" alt="IMPULZE Logo" class="footer-logo">
+        <div>
+          <div class="footer-title">IMPULZE</div>
+          <div class="footer-tagline">Connect. Create. Collaborate. Grow.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="events.html">Events</a>
+        <a href="team.html">Team</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Partner / Contact</a>
+        <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/144152111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="floating-help-btn" id="floating-help-btn" aria-label="Ask IMPULZE a question">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Ask IMPULZE</span>
+  </button>
+
+  <div class="modal-overlay" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow" id="modal-eyebrow">IMPULZE &bull; TRACK</div>
+      <h3 class="modal-title" id="modal-title">Title</h3>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="three-scene.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

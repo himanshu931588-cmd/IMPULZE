@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programs &amp; Tracks — IMPULZE | Hackathons, Workshops &amp; Open Source</title>
+  <meta name="description" content="Explore IMPULZE's four hands-on tracks: Hackathons & HackSprints, Technical Workshops, Open Source Labs, and Tech AMAs.">
+  <meta name="theme-color" content="#07060A">
+  <link rel="icon" type="image/jpeg" href="public/impulze-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="programs">
+  <div class="video-backdrop-layer" id="video-backdrop-layer" aria-hidden="true">
+    <video id="bg-video" class="bg-video" autoplay loop muted playsinline preload="auto">
+      <source src="public/studio-bg.mp4" type="video/mp4">
+    </video>
+    <div class="video-scrim" id="video-scrim"></div>
+  </div>
+  <div id="webgl-canvas-container" aria-hidden="true"></div>
+  <div class="ambient-radial-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup" id="header-interactive-logo" aria-label="IMPULZE Interactive Home Logo">
+        <svg class="brand-mark-svg" viewBox="0 0 46 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 4H27L24 9H9L12 4Z" fill="#ECE5D8"/>
+          <path d="M8 12H23L14 31L5 34L12 19H5L8 12Z" fill="#ECE5D8"/>
+          <path class="brand-dart" d="M29 8L41 17L22 29L29 8Z" fill="#FF5353"/>
+        </svg>
+        <span class="header-wordmark">
+          <span class="header-wordmark-text">IMPULZE</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" data-section="home">Home</a>
+        <a href="about.html" class="nav-link" data-section="about">About</a>
+        <a href="programs.html" class="nav-link active" data-section="programs">Programs</a>
+        <a href="events.html" class="nav-link" data-section="events">Events</a>
+        <a href="team.html" class="nav-link" data-section="team">Team</a>
+        <a href="community.html" class="nav-link" data-section="community">Community</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" id="audio-toggle-btn" aria-label="Toggle UI Sound Effects" title="Toggle UI Sound Effects">
+          <svg class="audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span class="audio-label">SFX</span>
+        </button>
+
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">
+          <span>Join Us</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link" data-section="home">Home</a>
+      <a href="about.html" class="mobile-nav-link" data-section="about">About</a>
+      <a href="programs.html" class="mobile-nav-link active" data-section="programs">Programs</a>
+      <a href="events.html" class="mobile-nav-link" data-section="events">Events</a>
+      <a href="team.html" class="mobile-nav-link" data-section="team">Team</a>
+      <a href="community.html" class="mobile-nav-link" data-section="community">Community</a>
+    </nav>
+    <div class="mobile-drawer-cta">
+      <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary full-width">Join WhatsApp Community</a>
+      <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="btn-ghost full-width">Follow @devimpulze</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Programs</span>
+        </div>
+        <div class="section-eyebrow">PROGRAMS &amp; TRACKS</div>
+        <h1 class="subpage-title">Four ways you level up inside IMPULZE</h1>
+        <p class="subpage-lead">
+          Hands-on formats engineered to move you from passive tutorials to shipping real software under authentic team constraints.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="programs-grid">
+          <article class="program-card reveal">
+            <div class="program-visual">
+              <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="280" height="120" rx="10" fill="#0B0D13"/>
+                <path d="M0 90 Q 70 30, 140 75 T 280 45" stroke="#FF5353" stroke-width="2.2" fill="none"/>
+                <path d="M0 100 Q 90 55, 160 85 T 280 65" stroke="#ECE5D8" stroke-opacity="0.35" stroke-width="1.5" fill="none"/>
+                <circle cx="140" cy="75" r="5" fill="#FF5353"/>
+                <circle cx="210" cy="59" r="4" fill="#ECE5D8"/>
+                <text x="16" y="26" fill="#949BB0" font-family="JetBrains Mono, monospace" font-size="10">SPRINT &bull; 36H BUILD</text>
+                <text x="16" y="42" fill="#ECE5D8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">HACKATHONS</text>
+              </svg>
+            </div>
+            <div class="program-body">
+              <span class="track-tag coral">FLAGSHIP</span>
+              <h3>Hackathons &amp; HackSprints</h3>
+              <p>36-hour intense product sprints across AI, FinTech, HealthTech, and Smart EdTech with live mentor reviews and cash prizes.</p>
+              <button type="button" class="program-more-btn" data-program="hackathons">Inspect Track Details &rarr;</button>
+            </div>
+          </article>
+
+          <article class="program-card reveal">
+            <div class="program-visual">
+              <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="280" height="120" rx="10" fill="#0B0D13"/>
+                <rect x="18" y="54" width="66" height="44" rx="6" stroke="#ECE5D8" stroke-opacity="0.35"/>
+                <rect x="106" y="54" width="66" height="44" rx="6" stroke="#FF5353"/>
+                <rect x="194" y="54" width="66" height="44" rx="6" stroke="#ECE5D8" stroke-opacity="0.35"/>
+                <line x1="84" y1="76" x2="106" y2="76" stroke="#FF5353" stroke-width="1.8"/>
+                <line x1="172" y1="76" x2="194" y2="76" stroke="#FF5353" stroke-width="1.8"/>
+                <text x="16" y="26" fill="#949BB0" font-family="JetBrains Mono, monospace" font-size="10">LAB &bull; CODE-ALONG</text>
+                <text x="16" y="42" fill="#ECE5D8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">WORKSHOPS</text>
+              </svg>
+            </div>
+            <div class="program-body">
+              <span class="track-tag cream">HANDS-ON</span>
+              <h3>Technical Workshops</h3>
+              <p>Zero-fluff code-along sessions on GenAI &amp; RAG agents, Docker &amp; distributed systems, and modern web architecture.</p>
+              <button type="button" class="program-more-btn" data-program="workshops">Inspect Syllabus &rarr;</button>
+            </div>
+          </article>
+
+          <article class="program-card reveal">
+            <div class="program-visual">
+              <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="280" height="120" rx="10" fill="#0B0D13"/>
+                <circle cx="70" cy="78" r="14" stroke="#ECE5D8" stroke-opacity="0.45" stroke-width="1.8"/>
+                <circle cx="140" cy="78" r="14" stroke="#FF5353" stroke-width="2"/>
+                <circle cx="210" cy="78" r="14" stroke="#ECE5D8" stroke-opacity="0.45" stroke-width="1.8"/>
+                <line x1="84" y1="78" x2="126" y2="78" stroke="#FF5353" stroke-width="1.6"/>
+                <line x1="154" y1="78" x2="196" y2="78" stroke="#ECE5D8" stroke-opacity="0.4" stroke-width="1.6"/>
+                <text x="16" y="26" fill="#949BB0" font-family="JetBrains Mono, monospace" font-size="10">GIT &bull; COLLABORATION</text>
+                <text x="16" y="42" fill="#ECE5D8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">OPEN SOURCE LABS</text>
+              </svg>
+            </div>
+            <div class="program-body">
+              <span class="track-tag cyan">COHORT</span>
+              <h3>Open Source Labs</h3>
+              <p>Maintain real community repositories, practice clean PR workflows, code reviews, and ship tools used by students everywhere.</p>
+              <button type="button" class="program-more-btn" data-program="opensource">Inspect Active Repos &rarr;</button>
+            </div>
+          </article>
+
+          <article class="program-card reveal">
+            <div class="program-visual">
+              <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="280" height="120" rx="10" fill="#0B0D13"/>
+                <rect x="20" y="64" width="8" height="34" rx="2" fill="#ECE5D8" fill-opacity="0.35"/>
+                <rect x="38" y="54" width="8" height="44" rx="2" fill="#FF5353"/>
+                <rect x="56" y="72" width="8" height="26" rx="2" fill="#ECE5D8" fill-opacity="0.45"/>
+                <rect x="74" y="48" width="8" height="50" rx="2" fill="#FF5353"/>
+                <rect x="92" y="62" width="8" height="36" rx="2" fill="#ECE5D8" fill-opacity="0.35"/>
+                <line x1="120" y1="68" x2="255" y2="68" stroke="#ECE5D8" stroke-opacity="0.25" stroke-width="2"/>
+                <line x1="120" y1="82" x2="220" y2="82" stroke="#ECE5D8" stroke-opacity="0.15" stroke-width="2"/>
+                <text x="16" y="26" fill="#949BB0" font-family="JetBrains Mono, monospace" font-size="10">LIVE &bull; MENTORSHIP</text>
+                <text x="16" y="42" fill="#ECE5D8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">INDUSTRY AMAs</text>
+              </svg>
+            </div>
+            <div class="program-body">
+              <span class="track-tag coral">INSIGHTS</span>
+              <h3>Tech AMAs &amp; Fireside Chats</h3>
+              <p>Candid Q&amp;A sessions with startup founders, staff engineers, and product leaders on breaking into tech and building smart.</p>
+              <button type="button" class="program-more-btn" data-program="amas">Inspect Speaker Format &rarr;</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-header-center reveal" style="margin-top: 64px;">
+          <div class="section-eyebrow">WHAT YOU CAN BUILD HERE</div>
+          <h2 class="section-title">Day-1 Starter Project &amp; Open-Source Tracks</h2>
+          <p class="section-lead">Jump straight into active build ideas on Day 1 &mdash; pick a starter track, find a squad, and ship your first community PR.</p>
+        </div>
+
+        <div class="starter-grid">
+          <article class="starter-card reveal">
+            <div class="starter-card-top">
+              <span class="track-tag coral">AI AGENTS</span>
+              <span class="starter-difficulty">DAY-1 STARTER</span>
+            </div>
+            <h3>Campus Study &amp; RAG Copilot</h3>
+            <p>Build a citation-backed Q&amp;A assistant over course syllabi, lecture PDFs, and past exam papers with fast semantic search.</p>
+            <div class="starter-footer">
+              <div class="starter-tags">
+                <span>Python</span>
+                <span>RAG</span>
+                <span>FastAPI</span>
+              </div>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Join AI Squad &rarr;</a>
+            </div>
+          </article>
+
+          <article class="starter-card reveal">
+            <div class="starter-card-top">
+              <span class="track-tag cyan">OPEN SOURCE</span>
+              <span class="starter-difficulty">GOOD FIRST ISSUE</span>
+            </div>
+            <h3>IMPULZE CLI &amp; Event Toolkit</h3>
+            <p>Help build our community&rsquo;s own open-source tooling: workshop check-in QR utilities, team randomizers, and weekly digest bots.</p>
+            <div class="starter-footer">
+              <div class="starter-tags">
+                <span>Node.js</span>
+                <span>TypeScript</span>
+                <span>GitHub</span>
+              </div>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Claim First PR &rarr;</a>
+            </div>
+          </article>
+
+          <article class="starter-card reveal">
+            <div class="starter-card-top">
+              <span class="track-tag cream">FULL-STACK</span>
+              <span class="starter-difficulty">SQUAD BUILD</span>
+            </div>
+            <h3>HackSprint Squad Finder</h3>
+            <p>Ship a skill-tagged teammate-matching web app so solo frontend, backend, ML, and UI/UX builders can form balanced squads fast.</p>
+            <div class="starter-footer">
+              <div class="starter-tags">
+                <span>React</span>
+                <span>REST API</span>
+                <span>UI/UX</span>
+              </div>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Build Together &rarr;</a>
+            </div>
+          </article>
+
+          <article class="starter-card reveal">
+            <div class="starter-card-top">
+              <span class="track-tag coral">DEVELOPER TOOLS</span>
+              <span class="starter-difficulty">PORTFOLIO TRACK</span>
+            </div>
+            <h3>Peer Demo &amp; Code Review Hub</h3>
+            <p>Create a lightweight showcase board where student builders post weekend prototypes and receive structured peer architecture reviews.</p>
+            <div class="starter-footer">
+              <div class="starter-tags">
+                <span>HTML/CSS</span>
+                <span>JavaScript</span>
+                <span>CI/CD</span>
+              </div>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Start Track &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="detail-grid" style="margin-top: 32px;">
+          <div class="detail-panel reveal">
+            <h3>What You Walk Away With</h3>
+            <p>Every IMPULZE track is designed to leave you with tangible proof of work, not just attendance certificates.</p>
+            <ul class="detail-bullets">
+              <li>Deployed GitHub projects &amp; open-source pull requests</li>
+              <li>1-on-1 architecture &amp; pitch feedback from mentors</li>
+              <li>Verified certificates &amp; fast-tracked internship referrals</li>
+            </ul>
+          </div>
+          <div class="detail-panel reveal">
+            <h3>Ready to Join a Track?</h3>
+            <p>All announcements, starter repos, and squad-matching threads drop first in our WhatsApp Community.</p>
+            <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">Join via WhatsApp Community &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="public/impulze-logo.jpg" alt="IMPULZE Logo" class="footer-logo">
+        <div>
+          <div class="footer-title">IMPULZE</div>
+          <div class="footer-tagline">Connect. Create. Collaborate. Grow.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="events.html">Events</a>
+        <a href="team.html">Team</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Partner / Contact</a>
+        <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/144152111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="floating-help-btn" id="floating-help-btn" aria-label="Ask IMPULZE a question">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Ask IMPULZE</span>
+  </button>
+
+  <div class="modal-overlay" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow" id="modal-eyebrow">IMPULZE &bull; TRACK</div>
+      <h3 class="modal-title" id="modal-title">Title</h3>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="three-scene.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

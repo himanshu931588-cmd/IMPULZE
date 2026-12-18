@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — IMPULZE | HackSprints, Workshops &amp; Community Meetups</title>
+  <meta name="description" content="Upcoming hackathons, hands-on workshops, and community cohorts at IMPULZE.">
+  <meta name="theme-color" content="#07060A">
+  <link rel="icon" type="image/jpeg" href="public/impulze-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="events">
+  <div class="video-backdrop-layer" id="video-backdrop-layer" aria-hidden="true">
+    <video id="bg-video" class="bg-video" autoplay loop muted playsinline preload="auto">
+      <source src="public/studio-bg.mp4" type="video/mp4">
+    </video>
+    <div class="video-scrim" id="video-scrim"></div>
+  </div>
+  <div id="webgl-canvas-container" aria-hidden="true"></div>
+  <div class="ambient-radial-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup" id="header-interactive-logo" aria-label="IMPULZE Interactive Home Logo">
+        <svg class="brand-mark-svg" viewBox="0 0 46 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 4H27L24 9H9L12 4Z" fill="#ECE5D8"/>
+          <path d="M8 12H23L14 31L5 34L12 19H5L8 12Z" fill="#ECE5D8"/>
+          <path class="brand-dart" d="M29 8L41 17L22 29L29 8Z" fill="#FF5353"/>
+        </svg>
+        <span class="header-wordmark">
+          <span class="header-wordmark-text">IMPULZE</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" data-section="home">Home</a>
+        <a href="about.html" class="nav-link" data-section="about">About</a>
+        <a href="programs.html" class="nav-link" data-section="programs">Programs</a>
+        <a href="events.html" class="nav-link active" data-section="events">Events</a>
+        <a href="team.html" class="nav-link" data-section="team">Team</a>
+        <a href="community.html" class="nav-link" data-section="community">Community</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" id="audio-toggle-btn" aria-label="Toggle UI Sound Effects" title="Toggle UI Sound Effects">
+          <svg class="audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span class="audio-label">SFX</span>
+        </button>
+
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">
+          <span>Join Us</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link" data-section="home">Home</a>
+      <a href="about.html" class="mobile-nav-link" data-section="about">About</a>
+      <a href="programs.html" class="mobile-nav-link" data-section="programs">Programs</a>
+      <a href="events.html" class="mobile-nav-link active" data-section="events">Events</a>
+      <a href="team.html" class="mobile-nav-link" data-section="team">Team</a>
+      <a href="community.html" class="mobile-nav-link" data-section="community">Community</a>
+    </nav>
+    <div class="mobile-drawer-cta">
+      <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary full-width">Join WhatsApp Community</a>
+      <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer" class="btn-ghost full-width">Follow @devimpulze</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Events</span>
+        </div>
+        <div class="section-eyebrow">2027 LAUNCH ROADMAP</div>
+        <h1 class="subpage-title">Coming Soon: 2027 Launch Roadmap</h1>
+        <p class="subpage-lead">
+          Our founding season kicks off in early 2027. Tap &ldquo;Notify Me&rdquo; on any milestone to get first-wave registration alerts on WhatsApp, and vote below on what we host first.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="events-header reveal">
+          <div>
+            <div class="section-eyebrow">ROADMAP MILESTONES</div>
+            <h2 class="section-title">Filter by Format</h2>
+          </div>
+
+          <div class="event-filters" role="tablist" aria-label="Filter roadmap events by category">
+            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="community">Community</button>
+            <button type="button" class="filter-pill" data-filter="workshop">Workshops</button>
+            <button type="button" class="filter-pill" data-filter="hackathon">Hackathons</button>
+          </div>
+        </div>
+
+        <div class="roadmap-grid" id="events-grid">
+          <article class="event-card reveal" data-category="community">
+            <div class="event-top-row">
+              <span class="roadmap-month">JAN 2027</span>
+              <span class="event-format">Coming Soon &bull; Live AMA</span>
+            </div>
+            <h3>Community Kickoff AMA</h3>
+            <p>Meet the 6-member core squad, explore Day-1 Open Source starter tracks, and apply for Campus Lead roles at your college.</p>
+            <div class="event-tags">
+              <span>Core Team Q&amp;A</span>
+              <span>Campus Leads</span>
+              <span>Free Entry</span>
+            </div>
+            <div class="event-footer">
+              <span class="event-meta">Milestone 01 &bull; Jan</span>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">Notify Me</a>
+            </div>
+          </article>
+
+          <article class="event-card reveal" data-category="workshop">
+            <div class="event-top-row">
+              <span class="roadmap-month upcoming">FEB 2027</span>
+              <span class="event-format">Coming Soon &bull; Code-Along</span>
+            </div>
+            <h3>First Hands-On Workshop</h3>
+            <p>Our inaugural build-along session &mdash; the exact technical topic is being decided right now by founding members in the poll below.</p>
+            <div class="event-tags">
+              <span>Live Coding</span>
+              <span>Starter Repo</span>
+              <span>Community Voted</span>
+            </div>
+            <div class="event-footer">
+              <span class="event-meta">Milestone 02 &bull; Feb</span>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">Notify Me</a>
+            </div>
+          </article>
+
+          <article class="event-card featured-event reveal" data-category="hackathon">
+            <div class="event-top-row">
+              <span class="roadmap-month">MAR 2027</span>
+              <span class="event-format">Flagship &bull; 36hr Hybrid</span>
+            </div>
+            <h3>IMPULZE HackSprint 2027</h3>
+            <p>Our flagship student hackathon. Form squads of 2&ndash;4, ship working prototypes across AI, FinTech, HealthTech, and EdTech, and pitch live.</p>
+            <div class="event-tags">
+              <span>Squads 2&ndash;4</span>
+              <span>Live Mentorship</span>
+              <span>Demo Day</span>
+            </div>
+            <div class="event-footer">
+              <span class="event-meta">Milestone 03 &bull; Mar</span>
+              <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">Notify Me</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="roadmap-sponsor-note reveal">
+          <span>Want to sponsor HackSprint 2027 or co-host a workshop?</span>
+          <a href="contact.html" class="text-link">Partner with us &rarr;</a>
+        </div>
+
+        <div class="poll-panel reveal" id="event-poll">
+          <div class="poll-header">
+            <div>
+              <div class="section-eyebrow">FOUNDING COHORT VOTE</div>
+              <h3>What should our first event be?</h3>
+              <p>Pick a format below or request your own topic &mdash; your vote directly shapes our inaugural 2027 calendar.</p>
+            </div>
+            <span class="poll-total-badge" id="poll-total-badge">0 votes recorded</span>
+          </div>
+
+          <div class="poll-options" id="poll-options" role="radiogroup" aria-label="Vote on IMPULZE's first event">
+            <button type="button" class="poll-option-btn" data-poll-option="genai">
+              <span class="poll-bar-fill"></span>
+              <span class="poll-option-inner">
+                <span>
+                  <span class="poll-option-title">GenAI Workshop</span>
+                  <span class="poll-option-desc">Build a RAG assistant &amp; tool-calling AI agent live</span>
+                </span>
+                <span class="poll-option-meta">
+                  <span class="poll-voted-tag">VOTED</span>
+                  <span class="poll-pct">0%</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="poll-option-btn" data-poll-option="minihack">
+              <span class="poll-bar-fill"></span>
+              <span class="poll-option-inner">
+                <span>
+                  <span class="poll-option-title">Mini Hackathon</span>
+                  <span class="poll-option-desc">12-hour rapid squad sprint &amp; live prototype demos</span>
+                </span>
+                <span class="poll-option-meta">
+                  <span class="poll-voted-tag">VOTED</span>
+                  <span class="poll-pct">0%</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="poll-option-btn" data-poll-option="opensource">
+              <span class="poll-bar-fill"></span>
+              <span class="poll-option-inner">
+                <span>
+                  <span class="poll-option-title">Open Source Intro</span>
+                  <span class="poll-option-desc">Ship your first real GitHub PR, issues &amp; code review</span>
+                </span>
+                <span class="poll-option-meta">
+                  <span class="poll-voted-tag">VOTED</span>
+                  <span class="poll-pct">0%</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="poll-option-btn" data-poll-option="ama">
+              <span class="poll-bar-fill"></span>
+              <span class="poll-option-inner">
+                <span>
+                  <span class="poll-option-title">Career AMA</span>
+                  <span class="poll-option-desc">Candid Q&amp;A on internships, portfolios &amp; breaking into tech</span>
+                </span>
+                <span class="poll-option-meta">
+                  <span class="poll-voted-tag">VOTED</span>
+                  <span class="poll-pct">0%</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <form class="poll-custom-form" id="poll-custom-form">
+            <label for="poll-custom-input" class="sr-only">Suggest a custom workshop or event topic</label>
+            <input type="text" id="poll-custom-input" class="poll-custom-input" maxlength="80" placeholder="Want something else? Suggest a workshop or event topic...">
+            <button type="submit" class="btn-primary-sm">Request Topic</button>
+          </form>
+
+          <div class="poll-custom-chips" id="poll-custom-chips" aria-live="polite"></div>
+
+          <div class="poll-footer-note">
+            <span id="poll-status-text">Select an option to cast your founding vote.</span>
+            <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer" class="text-link">Discuss topics in WhatsApp &rarr;</a>
+          </div>
+        </div>
+
+        <div class="detail-grid" style="margin-top: 32px;">
+          <div class="detail-panel reveal">
+            <h3>How Squads &amp; Registration Work</h3>
+            <p>No squad yet? We run live teammate-matching threads before every hackathon so solo builders always find a balanced team.</p>
+            <ul class="detail-bullets">
+              <li>Zero entry fee for students across all colleges</li>
+              <li>Pre-event starter templates &amp; mentor office hours</li>
+              <li>Demo-day pitch coaching and prize distribution</li>
+            </ul>
+          </div>
+          <div class="detail-panel reveal">
+            <h3>Want to Co-Host at Your College?</h3>
+            <p>Our Events &amp; Logistics team partners with campus tech clubs to run workshops, mini-hacks, and speaker sessions.</p>
+            <button type="button" class="btn-primary-sm" id="open-ca-modal-btn">Pitch a Campus Event</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="public/impulze-logo.jpg" alt="IMPULZE Logo" class="footer-logo">
+        <div>
+          <div class="footer-title">IMPULZE</div>
+          <div class="footer-tagline">Connect. Create. Collaborate. Grow.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="events.html">Events</a>
+        <a href="team.html">Team</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Partner / Contact</a>
+        <a href="https://www.instagram.com/devimpulze/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/144152111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://chat.whatsapp.com/IpTfIdTS9Bm5WBO43zczS9" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="floating-help-btn" id="floating-help-btn" aria-label="Ask IMPULZE a question">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Ask IMPULZE</span>
+  </button>
+
+  <div class="modal-overlay" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow" id="modal-eyebrow">IMPULZE &bull; TRACK</div>
+      <h3 class="modal-title" id="modal-title">Title</h3>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="three-scene.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
